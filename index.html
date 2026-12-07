@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="description" content="Treino Full Body 3x por semana para secar barriga e ganhar massa muscular, com 21 GIFs animados, timer de descanso, controle de séries e carga." />
+  <title>Treino Full Body 3x — Secar Barriga &amp; Ganhar Massa</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #0f172a;
+      --card: #162033;
+      --card-hover: #1c2942;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-a: #38bdf8;
+      --accent-b: #f97316;
+      --accent-c: #a855f7;
+      --accent-green: #22c55e;
+      --border: #263449;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 6.5rem;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.2), transparent 55%),
+                  radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.18), transparent 50%),
+                  linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-a);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4.5vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.45rem;
+    }
+
+    .weekly-summary {
+      margin: 1.1rem auto 0;
+      max-width: 640px;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .week-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .week-pill.complete {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .week-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Sticky Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+      position: sticky;
+      top: 0.5rem;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.4rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-btn {
+      padding: 0.65rem 0.4rem;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn[data-tab="A"].active {
+      background: var(--accent-a);
+      color: #0b1120;
+    }
+
+    .tab-btn[data-tab="B"].active {
+      background: var(--accent-b);
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="C"].active {
+      background: var(--accent-c);
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="INFO"].active {
+      background: var(--accent-green);
+      color: #0b1120;
+    }
+
+    /* Sections */
+    .workout-section {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .workout-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-top h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-a { background: rgba(56, 189, 248, 0.14); color: var(--accent-a); }
+    .badge-b { background: rgba(249, 115, 22, 0.14); color: var(--accent-b); }
+    .badge-c { background: rgba(168, 85, 247, 0.16); color: var(--accent-c); }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reset-btn:hover {
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #0b1120;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-green));
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, opacity 0.2s, transform 0.15s;
+    }
+
+    .card.done {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--card));
+    }
+
+    .card.done .media-wrap img {
+      opacity: 0.65;
+    }
+
+    .media-wrap {
+      position: relative;
+      background: #0b1120;
+      aspect-ratio: 600 / 380;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 42px;
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .ex-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-top: 0.15rem;
+    }
+
+    .metrics {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-a);
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .metric-btn:hover {
+      background: var(--accent-a);
+      color: #0b1120;
+    }
+
+    .metric-btn.plank-btn {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+    }
+
+    .metric-btn.plank-btn:hover {
+      background: var(--accent-b);
+      color: #fff;
+    }
+
+    .cue {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(11, 17, 32, 0.55);
+      border-left: 3px solid var(--accent-a);
+      padding: 0.5rem 0.7rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Sets + Weight Row */
+    .tracker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .sets-group {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .set-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .set-btn.checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #0b1120;
+    }
+
+    .load-box {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .load-box label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .load-input {
+      width: 48px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: right;
+      outline: none;
+    }
+
+    .load-input::placeholder {
+      color: #475569;
+    }
+
+    .check-btn {
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-btn:hover {
+      background: var(--card-hover);
+    }
+
+    .card.done .check-btn {
+      background: var(--accent-green);
+      color: #0b1120;
+      border-color: var(--accent-green);
+    }
+
+    /* Post-workout Cardio Card */
+    .cardio-card {
+      margin-top: 1.25rem;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cardio-card.done {
+      border-color: var(--accent-green);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(15, 23, 42, 0.95));
+    }
+
+    .cardio-info h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fdba74;
+    }
+
+    .cardio-card.done .cardio-info h3 {
+      color: var(--accent-green);
+    }
+
+    .cardio-info p {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-top: 0.25rem;
+    }
+
+    .cardio-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Rules & Calculator */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+
+    .rule-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-a);
+      margin-bottom: 0.45rem;
+    }
+
+    .rule-card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .calc-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), var(--card));
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .calc-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      margin-bottom: 0.35rem;
+    }
+
+    .calc-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .calc-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .weight-field {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .weight-field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .weight-field input {
+      width: 72px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .calc-outputs {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .calc-pill {
+      flex: 1;
+      min-width: 170px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+    }
+
+    .calc-pill small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .calc-pill strong {
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .infographic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .infographic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    .infographic-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-a);
+      color: #0b1120;
+      text-decoration: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .infographic-card img {
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    /* Floating Rest Timer */
+    .timer-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(0.85rem, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(560px, calc(100% - 1.5rem));
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--accent-a);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      z-index: 50;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .timer-dock.visible {
+      display: flex;
+    }
+
+    .timer-dock.finished {
+      border-color: var(--accent-green);
+      animation: pulseBorder 0.8s ease infinite alternate;
+    }
+
+    @keyframes pulseBorder {
+      from { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
+      to { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    }
+
+    .timer-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timer-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .timer-clock {
+      font-size: 1.55rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-a);
+      line-height: 1.1;
+    }
+
+    .timer-dock.finished .timer-clock {
+      color: var(--accent-green);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .t-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .t-btn.primary {
+      background: var(--accent-a);
+      color: #0b1120;
+      border-color: var(--accent-a);
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+      margin: 0.25rem auto 0.75rem;
+      background: #0b1120;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-cue {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 560px) {
+      .tabs { gap: 0.25rem; padding: 0.3rem; }
+      .tab-btn { font-size: 0.76rem; padding: 0.6rem 0.25rem; }
+      .grid { grid-template-columns: 1fr; }
+      .timer-dock { flex-direction: column; align-items: stretch; }
+      .timer-left { flex-direction: row; justify-content: space-between; align-items: center; }
+      .timer-controls { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-pill">Full Body 3x na Semana</div>
+    <h1>TREINO SECA BARRIGA &amp; GANHA MASSA</h1>
+    <p>21 exercícios animados em GIF &bull; Controle de séries, cargas e timer de descanso</p>
+    <div class="weekly-summary" id="weekly-summary"></div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Navegação dos treinos">
+      <button class="tab-btn active" data-tab="A">Treino A</button>
+      <button class="tab-btn" data-tab="B">Treino B</button>
+      <button class="tab-btn" data-tab="C">Treino C</button>
+      <button class="tab-btn" data-tab="INFO">Regras</button>
+    </nav>
+
+    <section id="tab-A" class="workout-section active"></section>
+    <section id="tab-B" class="workout-section"></section>
+    <section id="tab-C" class="workout-section"></section>
+
+    <section id="tab-INFO" class="workout-section">
+      <div class="rules-grid">
+        <article class="rule-card">
+          <h3>1. Cardio Estratégico (Pós-Treino)</h3>
+          <p>Faça <strong>20 a 30 minutos</strong> de esteira inclinada (caminhada rápida), bicicleta ou elíptico logo após a musculação nos 3 dias. Se tiver disponibilidade, adicione 1 ou 2 sessões de cardio leve nos dias sem academia.</p>
+        </article>
+        <article class="rule-card">
+          <h3>2. Intensidade e Progressão</h3>
+          <p>Escolha uma carga onde as <strong>últimas 2 repetições</strong> de cada série sejam difíceis, mantendo a postura perfeita. Sempre que atingir o teto de repetições (ex.: 10 ou 12) com facilidade, aumente um pouco o peso na semana seguinte.</p>
+        </article>
+        <article class="rule-card">
+          <h3>3. O Papel da Dieta</h3>
+          <p>O treino constrói o músculo e acelera o metabolismo, mas o que seca a barriga é o <strong>déficit calórico leve</strong> aliado a alta ingestão de proteínas (<strong>1,8g a 2,0g por kg</strong> de peso corporal) para preservar e construir massa magra.</p>
+        </article>
+        <article class="rule-card">
+          <h3>4. Hidratação e Sono</h3>
+          <p>Beba pelo menos <strong>35ml de água por kg</strong> de peso ao dia e priorize <strong>7 a 8 horas de sono</strong> por noite para otimizar a recuperação muscular e o controle hormonal.</p>
+        </article>
+      </div>
+
+      <div class="calc-card">
+        <h3>Calculadora Rápida de Meta Diária</h3>
+        <p class="calc-desc">Informe seu peso atual para calcular automaticamente sua meta diária de proteínas e água.</p>
+        <div class="calc-row">
+          <div class="weight-field">
+            <label for="body-weight">Seu peso:</label>
+            <input type="number" id="body-weight" min="35" max="250" step="0.5" placeholder="75" />
+            <span>kg</span>
+          </div>
+          <div class="calc-outputs">
+            <div class="calc-pill">
+              <small>Proteína diária (1,8g – 2,0g/kg)</small>
+              <strong id="protein-target">135g a 150g / dia</strong>
+            </div>
+            <div class="calc-pill">
+              <small>Hidratação diária (35ml/kg)</small>
+              <strong id="water-target">2,63 litros / dia</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="infographic-card">
+        <div class="infographic-head">
+          <div>
+            <h3>Infográfico Completo do Treino</h3>
+            <p style="font-size:0.84rem;color:var(--muted);">Toque na imagem para ampliar ou baixe para consultar offline.</p>
+          </div>
+          <a class="download-btn" href="assets/treino-infografico.jpg" download="treino-full-body-infografico.jpg">
+            Baixar Infográfico
+          </a>
+        </div>
+        <img
+          src="assets/treino-infografico.jpg"
+          alt="Infográfico Treino Full Body 3x por Semana - Secar e Ganhar Massa"
+          onclick="openModal('assets/treino-infografico.jpg', 'Infográfico Treino Full Body 3x', 'Resumo completo dos Treinos A, B e C, cardio pós-treino (20–30 min) e foco nutricional.')"
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Progresso salvo automaticamente no navegador (<code>localStorage</code>) &bull; Funciona 100% offline.
+  </footer>
+
+  <!-- Floating Rest Timer -->
+  <aside class="timer-dock" id="timer-dock" aria-live="polite">
+    <div class="timer-left">
+      <span class="timer-label" id="timer-label">Descanso</span>
+      <span class="timer-clock" id="timer-clock">01:30</span>
+    </div>
+    <div class="timer-controls">
+      <button class="t-btn" onclick="adjustTimer(-15)">-15s</button>
+      <button class="t-btn" onclick="adjustTimer(15)">+15s</button>
+      <button class="t-btn primary" id="timer-toggle" onclick="toggleTimerPause()">Pausar</button>
+      <button class="t-btn" id="sound-toggle" onclick="toggleSound()" title="Ativar/Desativar som">Som: ON</button>
+      <button class="t-btn" onclick="closeTimer()" aria-label="Fechar timer">✕</button>
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="modal" onclick="if (event.target === this) closeModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+      <img class="modal-img" id="modal-img" src="" alt="" />
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-cue" id="modal-cue"></p>
+    </div>
+  </div>
+
+  <script>
+    const WORKOUT_META = {
+      A: {
+        title: "Treino A: Empurrar + Quadríceps",
+        day: "Segunda-feira (Sugestão)",
+        badgeClass: "badge-a"
+      },
+      B: {
+        title: "Treino B: Puxar + Posterior de Coxa",
+        day: "Quarta-feira (Sugestão)",
+        badgeClass: "badge-b"
+      },
+      C: {
+        title: "Treino C: Híbrido / Metabólico + Ombros e Braços",
+        day: "Sexta-feira (Sugestão)",
+        badgeClass: "badge-c"
+      }
+    };
+
+    const WORKOUTS = {
+      A: [
+        {
+          id: "a1",
+          name: "Agachamento Livre ou no Smith",
+          sets: 4,
+          reps: "8 a 10",
+          restSec: 90,
+          restLabel: "90s",
+          gif: "assets/gifs/a1-agachamento.gif",
+          cue: "Coluna neutra, abdômen firme e joelhos alinhados com a ponta dos pés. Desça até os quadris passarem da linha dos joelhos."
+        },
+        {
+          id: "a2",
+          name: "Supino Reto com Barra ou Halteres",
+          sets: 4,
+          reps: "8 a 10",
+          restSec: 90,
+          restLabel: "90s",
+          gif: "assets/gifs/a2-supino-reto.gif",
+          cue: "Escápulas fechadas e apoiadas no banco, pés firmes no chão. Desça controlado até tocar levemente a linha do peito."
+        },
+        {
+          id: "a3",
+          name: "Remada Curvada ou Remada Baixa",
+          sets: 3,
+          reps: "10 a 12",
+          restSec: 60,
+          restLabel: "60s",
+          gif: "assets/gifs/a3-remada-curvada.gif",
+          cue: "Mantenha a lombar reta e o abdômen travado; puxe o peso em direção ao umbigo fechando as escápulas."
+        },
+        {
+          id: "a4",
+          name: "Desenvolvimento com Halteres",
+          sets: 3,
+          reps: "10 a 12",
+          restSec: 60,
+          restLabel: "60s",
+          gif: "assets/gifs/a4-desenvolvimento.gif",
+          cue: "Empurre os halteres acima da cabeça sem arquear a lombar. Controle a descida até a altura das orelhas."
+        },
+        {
+          id: "a5",
+          name: "Cadeira Extensora",
+          sets: 3,
+          reps: "12 a 15",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/a5-cadeira-extensora.gif",
+          cue: "Estenda totalmente os joelhos, segure 1 segundo no pico da contração e desça controlando."
+        },
+        {
+          id: "a6",
+          name: "Tríceps Corda na Polia",
+          sets: 3,
+          reps: "12 a 15",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/a6-triceps-corda.gif",
+          cue: "Cotovelos fixos ao lado do tronco; estenda totalmente os braços abrindo a corda no final do movimento."
+        },
+        {
+          id: "a7",
+          name: "Prancha Abdominal",
+          sets: 3,
+          reps: "40s a 60s",
+          restSec: 45,
+          restLabel: "45s",
+          isPlank: true,
+          gif: "assets/gifs/a7-prancha-abdominal.gif",
+          cue: "Corpo alinhado da cabeça aos calcanhares. Contraia fortemente glúteos e abdômen durante toda a sustentação."
+        }
+      ],
+      B: [
+        {
+          id: "b1",
+          name: "Levantamento Terra Romeno (Stiff)",
+          sets: 4,
+          reps: "8 a 10",
+          restSec: 90,
+          restLabel: "90s",
+          gif: "assets/gifs/b1-stiff.gif",
+          cue: "Joelhos semi-flexionados e barra próxima às pernas. Empurre o quadril para trás mantendo a coluna reta."
+        },
+        {
+          id: "b2",
+          name: "Puxada Frontal na Polia (Pegada Aberta)",
+          sets: 4,
+          reps: "8 a 10",
+          restSec: 90,
+          restLabel: "90s",
+          gif: "assets/gifs/b2-puxada-frontal.gif",
+          cue: "Peito estufado e ombros longe das orelhas. Puxe os cotovelos para baixo levando a barra até o peito superior."
+        },
+        {
+          id: "b3",
+          name: "Leg Press 45°",
+          sets: 3,
+          reps: "10 a 12",
+          restSec: 75,
+          restLabel: "75s",
+          gif: "assets/gifs/b3-leg-press.gif",
+          cue: "Não tire o quadril do encosto na descida e não trave completamente os joelhos na subida."
+        },
+        {
+          id: "b4",
+          name: "Supino Inclinado com Halteres",
+          sets: 3,
+          reps: "10 a 12",
+          restSec: 60,
+          restLabel: "60s",
+          gif: "assets/gifs/b4-supino-inclinado.gif",
+          cue: "Banco entre 30° e 45°. Desça os halteres lateralmente até a linha superior do peitoral e empurre na vertical."
+        },
+        {
+          id: "b5",
+          name: "Mesa Flexora",
+          sets: 3,
+          reps: "12 a 15",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/b5-mesa-flexora.gif",
+          cue: "Mantenha o quadril pressionado contra o banco sem levantar o bumbum ao flexionar os joelhos."
+        },
+        {
+          id: "b6",
+          name: "Rosca Direta com Barra ou Halteres",
+          sets: 3,
+          reps: "12 a 15",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/b6-rosca-direta.gif",
+          cue: "Cotovelos fixos ao lado do corpo; evite balançar o tronco para subir e controle a descida."
+        },
+        {
+          id: "b7",
+          name: "Abdominal Infra (Elevação de Pernas)",
+          sets: 3,
+          reps: "12 a 15",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/b7-abdominal-infra.gif",
+          cue: "Pressione a lombar contra o colchonete. Suba as pernas até ~85° e desça devagar sem encostar os pés no chão."
+        }
+      ],
+      C: [
+        {
+          id: "c1",
+          name: "Agachamento Búlgaro ou Afundo",
+          sets: 3,
+          reps: "10 cada perna",
+          restSec: 75,
+          restLabel: "75s",
+          gif: "assets/gifs/c1-agachamento-bulgaro.gif",
+          cue: "Tronco levemente inclinado à frente, desça na vertical levando o joelho de trás em direção ao chão e empurre pelo calcanhar."
+        },
+        {
+          id: "c2",
+          name: "Remada Unilateral com Halter (Serrote)",
+          sets: 3,
+          reps: "10 a 12",
+          restSec: 60,
+          restLabel: "60s",
+          gif: "assets/gifs/c2-remada-serrote.gif",
+          cue: "Apoie mão e joelho no banco, coluna neutra. Puxe o halter em direção ao quadril e alongue bem a escápula ao descer."
+        },
+        {
+          id: "c3",
+          name: "Crucifixo na Máquina (Peck Deck) ou Polia",
+          sets: 3,
+          reps: "12 a 15",
+          restSec: 60,
+          restLabel: "60s",
+          gif: "assets/gifs/c3-crucifixo-peck-deck.gif",
+          cue: "Cotovelos levemente flexionados na linha dos ombros; feche os braços esmagando o peitoral e abra de forma controlada."
+        },
+        {
+          id: "c4",
+          name: "Elevação Lateral com Halteres",
+          sets: 4,
+          reps: "12 a 15",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/c4-elevacao-lateral.gif",
+          cue: "Eleve os braços lateralmente até a linha dos ombros sem dar impulso com o tronco ou encolher o trapézio."
+        },
+        {
+          id: "c5",
+          name: "Cadeira Abdutora",
+          sets: 3,
+          reps: "15",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/c5-cadeira-abdutora.gif",
+          cue: "Abra as pernas com firmeza focando no glúteo lateral e segure o retorno lentamente sem bater os pesos."
+        },
+        {
+          id: "c6",
+          name: "Bíceps Martelo + Tríceps Testa (Bi-set)",
+          sets: 3,
+          reps: "12 + 12",
+          restSec: 60,
+          restLabel: "60s",
+          gif: "assets/gifs/c6-biset-martelo-testa.gif",
+          cue: "Execute 12 reps de Rosca Martelo e passe imediatamente para 12 reps de Tríceps Testa sem descanso entre eles."
+        },
+        {
+          id: "c7",
+          name: "Abdominal Supra no Solo ou Polia",
+          sets: 3,
+          reps: "15 a 20",
+          restSec: 45,
+          restLabel: "45s",
+          gif: "assets/gifs/c7-abdominal-supra.gif",
+          cue: "Solte todo o ar ao subir enrolando a coluna e contraindo o abdômen; não puxe o pescoço com as mãos."
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "secabarriga_v1";
+    const defaultState = {
+      activeTab: "A",
+      sets: {},
+      weights: {},
+      cardio: {},
+      bodyWeight: 75,
+      sound: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getExSets(ex) {
+      const arr = state.sets[ex.id];
+      if (Array.isArray(arr) && arr.length === ex.sets) return arr;
+      return Array(ex.sets).fill(false);
+    }
+
+    function isExDone(ex) {
+      return getExSets(ex).every(Boolean);
+    }
+
+    function renderWorkout(letter) {
+      const container = document.getElementById(`tab-${letter}`);
+      const meta = WORKOUT_META[letter];
+      const list = WORKOUTS[letter];
+      const doneCount = list.filter(isExDone).length;
+      const pct = Math.round((doneCount / list.length) * 100);
+      const cardioDone = !!state.cardio[letter];
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div class="section-top">
+            <h2>${meta.title}</h2>
+            <div class="section-actions">
+              <span class="badge ${meta.badgeClass}">${meta.day}</span>
+              <button class="reset-btn" onclick="resetWorkout('${letter}')">Reiniciar Treino ${letter}</button>
+            </div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <span class="progress-label">${doneCount}/${list.length} exercícios</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          ${list.map((ex, idx) => {
+            const setArr = getExSets(ex);
+            const done = setArr.every(Boolean);
+            const kgVal = state.weights[ex.id] ?? "";
+            const safeTitle = ex.name.replace(/'/g, "\\'");
+            const safeCue = ex.cue.replace(/'/g, "\\'");
+            return `
+              <article class="card ${done ? "done" : ""}" id="card-${ex.id}">
+                <div class="media-wrap" onclick="openModal('${ex.gif}', '${safeTitle}', '${safeCue}')">
+                  <img src="${ex.gif}" alt="Demonstração animada de ${ex.name}" loading="lazy" />
+                  <span class="zoom-hint">Ampliar GIF</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-head">
+                    <div>
+                      <span class="ex-num">Exercício ${idx + 1} de ${list.length}</span>
+                      <h3 class="card-title">${ex.name}</h3>
+                    </div>
+                  </div>
+                  <div class="metrics">
+                    <span class="metric">${ex.sets} séries</span>
+                    <span class="metric">${ex.reps} reps</span>
+                    <button class="metric-btn" onclick="startTimer(${ex.restSec}, 'Descanso • ${safeTitle}')">
+                      ⏱ Descanso ${ex.restLabel}
+                    </button>
+                    ${ex.isPlank ? `
+                      <button class="metric-btn plank-btn" onclick="startTimer(50, 'Prancha Isometria (50s)')">
+                        ⏱ Prancha 50s
+                      </button>
+                    ` : ""}
+                  </div>
+                  <p class="cue">${ex.cue}</p>
+                  <div class="tracker-row">
+                    <div class="sets-group" aria-label="Séries concluídas">
+                      ${setArr.map((checked, sIdx) => `
+                        <button
+                          class="set-btn ${checked ? "checked" : ""}"
+                          onclick="toggleSet('${letter}', '${ex.id}', ${sIdx})"
+                          title="Série ${sIdx + 1}"
+                        >S${sIdx + 1}</button>
+                      `).join("")}
+                    </div>
+                    <div class="load-box">
+                      <label for="kg-${ex.id}">Carga</label>
+                      <input
+                        class="load-input"
+                        id="kg-${ex.id}"
+                        type="number"
+                        inputmode="decimal"
+                        step="0.5"
+                        min="0"
+                        placeholder="0"
+                        value="${kgVal}"
+                        oninput="updateWeight('${ex.id}', this.value)"
+                      />
+                      <span style="font-size:0.75rem;color:var(--muted);font-weight:700;">kg</span>
+                    </div>
+                  </div>
+                  <button class="check-btn" onclick="toggleExercise('${letter}', '${ex.id}')">
+                    ${done ? "Concluído ✓" : "Marcar Exercício como Concluído"}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="cardio-card ${cardioDone ? "done" : ""}">
+          <div class="cardio-info">
+            <h3>${cardioDone ? "Cardio Pós-Treino Concluído ✓" : "Cardio Estratégico Pós-Treino"}</h3>
+            <p>20 a 30 minutos de esteira inclinada (caminhada rápida), bicicleta ou elíptico para potencializar a queima abdominal.</p>
+          </div>
+          <div class="cardio-actions">
+            <button class="metric-btn" onclick="startTimer(1500, 'Cardio Pós-Treino (25 min)')">⏱ Timer 25 min</button>
+            <button class="check-btn" style="width:auto;padding:0.55rem 0.95rem;" onclick="toggleCardio('${letter}')">
+              ${cardioDone ? "Desmarcar Cardio" : "Concluir Cardio ✓"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWeeklySummary() {
+      const el = document.getElementById("weekly-summary");
+      el.innerHTML = ["A", "B", "C"].map((letter) => {
+        const list = WORKOUTS[letter];
+        const done = list.filter(isExDone).length;
+        const allDone = done === list.length;
+        return `
+          <button class="week-pill ${allDone ? "complete" : ""}" onclick="switchTab('${letter}')">
+            <span class="week-dot"></span>
+            Treino ${letter}: ${done}/${list.length}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleSet(letter, exId, setIdx) {
+      const ex = WORKOUTS[letter].find((x) => x.id === exId);
+      const arr = [...getExSets(ex)];
+      arr[setIdx] = !arr[setIdx];
+      state.sets[exId] = arr;
+      saveState();
+      renderWorkout(letter);
+      renderWeeklySummary();
+    }
+
+    function toggleExercise(letter, exId) {
+      const ex = WORKOUTS[letter].find((x) => x.id === exId);
+      const allDone = isExDone(ex);
+      state.sets[exId] = Array(ex.sets).fill(!allDone);
+      saveState();
+      renderWorkout(letter);
+      renderWeeklySummary();
+    }
+
+    function updateWeight(exId, val) {
+      state.weights[exId] = val;
+      saveState();
+    }
+
+    function toggleCardio(letter) {
+      state.cardio[letter] = !state.cardio[letter];
+      saveState();
+      renderWorkout(letter);
+    }
+
+    function resetWorkout(letter) {
+      WORKOUTS[letter].forEach((ex) => {
+        delete state.sets[ex.id];
+      });
+      delete state.cardio[letter];
+      saveState();
+      renderWorkout(letter);
+      renderWeeklySummary();
+    }
+
+    function switchTab(target) {
+      state.activeTab = target;
+      saveState();
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === target);
+      });
+      document.querySelectorAll(".workout-section").forEach((s) => {
+        s.classList.toggle("active", s.id === `tab-${target}`);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    // Meta Diária Calculator
+    const weightInput = document.getElementById("body-weight");
+    const proteinEl = document.getElementById("protein-target");
+    const waterEl = document.getElementById("water-target");
+
+    function updateCalculator(w) {
+      const kg = Math.max(30, Math.min(250, Number(w) || 75));
+      const pMin = Math.round(kg * 1.8);
+      const pMax = Math.round(kg * 2.0);
+      const liters = ((kg * 35) / 1000).toFixed(2).replace(".", ",");
+      proteinEl.textContent = `${pMin}g a ${pMax}g / dia`;
+      waterEl.textContent = `${liters} litros / dia`;
+    }
+
+    weightInput.value = state.bodyWeight || 75;
+    updateCalculator(weightInput.value);
+    weightInput.addEventListener("input", () => {
+      state.bodyWeight = weightInput.value;
+      saveState();
+      updateCalculator(weightInput.value);
+    });
+
+    // Timer Engine
+    let timerRemaining = 0;
+    let timerPaused = false;
+    let timerHandle = null;
+    let audioCtx = null;
+
+    function playBeep() {
+      if (!state.sound) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.22].forEach((offset) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = offset === 0 ? 880 : 1175;
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + offset);
+          osc.stop(audioCtx.currentTime + offset + 0.2);
+        });
+      } catch {
+        // Audio blocked
+      }
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function renderTimer() {
+      const dock = document.getElementById("timer-dock");
+      document.getElementById("timer-clock").textContent = formatClock(timerRemaining);
+      document.getElementById("timer-toggle").textContent = timerPaused ? "Retomar" : "Pausar";
+      document.getElementById("sound-toggle").textContent = `Som: ${state.sound ? "ON" : "OFF"}`;
+      dock.classList.toggle("finished", timerRemaining === 0);
+    }
+
+    function startTimer(seconds, label = "Descanso") {
+      clearInterval(timerHandle);
+      timerRemaining = seconds;
+      timerPaused = false;
+      document.getElementById("timer-label").textContent = label;
+      document.getElementById("timer-dock").classList.add("visible");
+      renderTimer();
+      timerHandle = setInterval(() => {
+        if (timerPaused) return;
+        if (timerRemaining > 0) {
+          timerRemaining -= 1;
+          renderTimer();
+          if (timerRemaining === 0) {
+            playBeep();
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          }
+        }
+      }, 1000);
+    }
+
+    function adjustTimer(delta) {
+      timerRemaining = Math.max(0, timerRemaining + delta);
+      renderTimer();
+    }
+
+    function toggleTimerPause() {
+      timerPaused = !timerPaused;
+      renderTimer();
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+      renderTimer();
+    }
+
+    function closeTimer() {
+      clearInterval(timerHandle);
+      document.getElementById("timer-dock").classList.remove("visible", "finished");
+    }
+
+    // Lightbox
+    function openModal(src, title, cue) {
+      document.getElementById("modal-img").src = src;
+      document.getElementById("modal-img").alt = title;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-cue").textContent = cue;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Init
+    renderWorkout("A");
+    renderWorkout("B");
+    renderWorkout("C");
+    renderWeeklySummary();
+    switchTab(state.activeTab || "A");
+  </script>
+</body>
+</html>
