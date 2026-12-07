@@ -46,6 +46,33 @@ const EXERCISES = [
   { id: 'c5-cadeira-abdutora', treino: 'C', title: 'CADEIRA ABDUTORA', muscles: 'GLÚTEO MÉDIO • ABDUTOR', frames: 44 },
   { id: 'c6-biset-martelo-testa', treino: 'C', title: 'BI-SET: MARTELO + TESTA', muscles: 'BÍCEPS + TRÍCEPS', frames: 56 },
   { id: 'c7-abdominal-supra', treino: 'C', title: 'ABDOMINAL SUPRA', muscles: 'ABDÔMEN SUPERIOR', frames: 44 },
+
+  // Calistenia em Casa — Treino A
+  { id: 'cal-a1-agachamento-livre', mode: 'casa', treino: 'A', title: 'AGACHAMENTO PESO CORPORAL', muscles: 'QUADRÍCEPS • GLÚTEOS', frames: 48 },
+  { id: 'cal-a2-flexao-tradicional', mode: 'casa', treino: 'A', title: 'FLEXÃO DE BRAÇO', muscles: 'PEITORAL • TRÍCEPS', frames: 48 },
+  { id: 'cal-a3-superman-puxada', mode: 'casa', treino: 'A', title: 'SUPERMAN PUXADA DORSAL', muscles: 'DORSAIS • LOMBAR', frames: 48 },
+  { id: 'cal-a4-flexao-pike', mode: 'casa', treino: 'A', title: 'FLEXÃO PIKE (OMBROS)', muscles: 'DELTOIDES • TRÍCEPS', frames: 48 },
+  { id: 'cal-a5-cadeira-chinesa', mode: 'casa', treino: 'A', title: 'CADEIRA CHINESA (WALL SIT)', muscles: 'QUADRÍCEPS', frames: 40 },
+  { id: 'cal-a6-mergulho-cadeira', mode: 'casa', treino: 'A', title: 'MERGULHO NA CADEIRA', muscles: 'TRÍCEPS • OMBROS', frames: 46 },
+  { id: 'cal-a7-prancha-toque-ombro', mode: 'casa', treino: 'A', title: 'PRANCHA TOQUE NO OMBRO', muscles: 'CORE • ABDÔMEN', frames: 48 },
+
+  // Calistenia em Casa — Treino B
+  { id: 'cal-b1-elevacao-pelvica', mode: 'casa', treino: 'B', title: 'ELEVAÇÃO PÉLVICA (PONTE)', muscles: 'POSTERIOR • GLÚTEOS', frames: 48 },
+  { id: 'cal-b2-remada-invertida', mode: 'casa', treino: 'B', title: 'REMADA INVERTIDA NA MESA', muscles: 'LATÍSSIMO • BÍCEPS', frames: 48 },
+  { id: 'cal-b3-afundo-alternado', mode: 'casa', treino: 'B', title: 'AFUNDO NO LUGAR (PASSADA)', muscles: 'QUADRÍCEPS • GLÚTEOS', frames: 48 },
+  { id: 'cal-b4-flexao-declinada', mode: 'casa', treino: 'B', title: 'FLEXÃO DECLINADA (PÉS ALTOS)', muscles: 'PEITORAL SUPERIOR', frames: 48 },
+  { id: 'cal-b5-posterior-deslizante', mode: 'casa', treino: 'B', title: 'POSTERIOR DESLIZANTE (MEIA)', muscles: 'POSTERIOR DE COXA', frames: 48 },
+  { id: 'cal-b6-rosca-mochila', mode: 'casa', treino: 'B', title: 'ROSCA BÍCEPS COM MOCHILA', muscles: 'BÍCEPS', frames: 44 },
+  { id: 'cal-b7-abdominal-infra-solo', mode: 'casa', treino: 'B', title: 'ABDOMINAL INFRA NO SOLO', muscles: 'ABDÔMEN INFERIOR', frames: 48 },
+
+  // Calistenia em Casa — Treino C
+  { id: 'cal-c1-bulgaro-cadeira', mode: 'casa', treino: 'C', title: 'BÚLGARO NA CADEIRA', muscles: 'QUADRÍCEPS • GLÚTEOS', frames: 48 },
+  { id: 'cal-c2-remada-mochila', mode: 'casa', treino: 'C', title: 'REMADA SERROTE COM MOCHILA', muscles: 'DORSAIS • CORE', frames: 48 },
+  { id: 'cal-c3-flexao-aberta', mode: 'casa', treino: 'C', title: 'FLEXÃO ABERTA (PEITORAL)', muscles: 'PEITORAL', frames: 48 },
+  { id: 'cal-c4-elevacao-lateral-garrafas', mode: 'casa', treino: 'C', title: 'ELEVAÇÃO LATERAL (GARRAFAS)', muscles: 'DELTOIDE LATERAL', frames: 44 },
+  { id: 'cal-c5-abducao-lateral', mode: 'casa', treino: 'C', title: 'ABDUÇÃO LATERAL NO SOLO', muscles: 'GLÚTEO MÉDIO • ABDUTOR', frames: 44 },
+  { id: 'cal-c6-biset-diamante-escalador', mode: 'casa', treino: 'C', title: 'BI-SET: DIAMANTE + ESCALADOR', muscles: 'TRÍCEPS + METABÓLICO', frames: 56 },
+  { id: 'cal-c7-abdominal-bicicleta', mode: 'casa', treino: 'C', title: 'ABDOMINAL BICICLETA', muscles: 'ABDÔMEN • OBLÍQUOS', frames: 48 },
 ];
 
 /** HTML + motor de renderização 2D injetado no Chrome headless */
@@ -135,19 +162,28 @@ function drawBackground(ex, t, phaseText, phaseVal) {
   ctx.strokeStyle = '#1e293b';
   ctx.beginPath(); ctx.moveTo(0, 44); ctx.lineTo(W, 44); ctx.stroke();
 
-  const badgeColor = ex.treino === 'A' ? PAL.cyan : ex.treino === 'B' ? PAL.orange : PAL.purple;
+  const isHome = ex.mode === 'casa';
+  const badgeColor = isHome
+    ? PAL.green
+    : ex.treino === 'A'
+      ? PAL.cyan
+      : ex.treino === 'B'
+        ? PAL.orange
+        : PAL.purple;
+  const badgeText = isHome ? 'CASA ' + ex.treino : ex.treino;
+  const badgeW = isHome ? 64 : 28;
   ctx.fillStyle = badgeColor;
-  roundRect(14, 10, 28, 24, 6, true);
-  ctx.fillStyle = ex.treino === 'A' ? '#0f172a' : '#ffffff';
-  ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  roundRect(14, 10, badgeW, 24, 6, true);
+  ctx.fillStyle = (isHome || ex.treino === 'A') ? '#0f172a' : '#ffffff';
+  ctx.font = '800 ' + (isHome ? '11.5' : '13') + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(ex.treino, 28, 22.5);
+  ctx.fillText(badgeText, 14 + badgeW / 2, 22.5);
 
   ctx.fillStyle = PAL.text;
-  ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.font = '800 ' + (isHome ? '13' : '14') + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(ex.title, 50, 22.5);
+  ctx.fillText(ex.title, 14 + badgeW + 8, 22.5);
 
   // Muscle pill on right
   ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
@@ -387,6 +423,48 @@ function drawPulleyTower(x, stackOffset = 0) {
     ctx.lineTo(x + 14, sy + 10 + i * 10);
     ctx.stroke();
   }
+}
+
+function drawChair(x, seatY = 236, w = 78, backSide = 'left') {
+  ctx.fillStyle = PAL.equip;
+  roundRect(x, seatY, w, 12, 4, true);
+  ctx.strokeStyle = PAL.equipLight;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(x + 12, seatY + 12); ctx.lineTo(x + 12, 320);
+  ctx.moveTo(x + w - 12, seatY + 12); ctx.lineTo(x + w - 12, 320);
+  if (backSide === 'left') {
+    ctx.moveTo(x + 10, seatY - 76); ctx.lineTo(x + 10, seatY);
+  } else if (backSide === 'right') {
+    ctx.moveTo(x + w - 10, seatY - 76); ctx.lineTo(x + w - 10, seatY);
+  }
+  ctx.stroke();
+}
+
+function drawBackpack(hand, scale = 1) {
+  ctx.save();
+  ctx.translate(hand.x, hand.y + 18 * scale);
+  ctx.strokeStyle = PAL.plateRim;
+  ctx.lineWidth = 3 * scale;
+  ctx.beginPath();
+  ctx.arc(0, -14 * scale, 7 * scale, Math.PI, 0);
+  ctx.stroke();
+  ctx.fillStyle = PAL.equip;
+  roundRect(-14 * scale, -12 * scale, 28 * scale, 34 * scale, 6 * scale, true);
+  ctx.fillStyle = PAL.plate;
+  roundRect(-10 * scale, 2 * scale, 20 * scale, 14 * scale, 4 * scale, true);
+  ctx.restore();
+}
+
+function drawBottle(hand, angle = 0, scale = 1) {
+  ctx.save();
+  ctx.translate(hand.x, hand.y);
+  ctx.rotate(angle);
+  ctx.fillStyle = '#0ea5e9';
+  roundRect(-6 * scale, -12 * scale, 12 * scale, 24 * scale, 4 * scale, true);
+  ctx.fillStyle = '#e2e8f0';
+  roundRect(-3 * scale, -16 * scale, 6 * scale, 5 * scale, 1 * scale, true);
+  ctx.restore();
 }
 
 /* ================= CADA EXERCÍCIO ================= */
@@ -1131,6 +1209,651 @@ const SCENES = {
     drawJoint(hip);
     drawArrow(205, 275, 245, 222);
     return [phase, p];
+  },
+
+  /* ================= CALISTENIA EM CASA ================= */
+  'cal-a1-agachamento-livre': (t) => {
+    const p = easeWave(t);
+    const phase = t < 0.5 ? 'DESÇA ATÉ PASSAR 90° • BRAÇOS À FRENTE' : 'SUBA EMPURRANDO PELOS CALCANHARES';
+    drawFloor(320);
+
+    const ankle = pt(300, 314);
+    const hip = pt(lerp(292, 255, p), lerp(196, 258, p));
+    const knee = solveIK(hip, ankle, 62, 62, -1);
+    const shoulder = pt(lerp(296, 294, p), lerp(124, 192, p));
+    const head = pt(shoulder.x + 6, shoulder.y - 22);
+    const hand = pt(shoulder.x + lerp(16, 52, p), shoulder.y + lerp(54, 4, p));
+    const elbow = solveIK(shoulder, hand, 30, 28, 1);
+
+    drawShoe(ankle, 1);
+    drawLimb(hip, knee, 22, 16, PAL.frontLimb, p);
+    drawLimb(knee, ankle, 15, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 25, p * 0.45, 0.2);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 11, 9, PAL.frontLimb);
+    drawLimb(elbow, hand, 9, 7, PAL.frontLimb);
+    drawJoint(hip); drawJoint(knee); drawJoint(shoulder);
+    drawArrow(372, 145, 372, 205);
+    return [phase, p];
+  },
+
+  'cal-a2-flexao-tradicional': (t) => {
+    const p = easeWave(t); // 0 = alto, 1 = peito perto do chão
+    const phase = t < 0.5 ? 'DESÇA O PEITO CONTROLADO • CORPO RETO' : 'EMPURRE O CHÃO • PEITORAL E TRÍCEPS';
+    drawFloor(320);
+    drawMat(120, 318, 360, 8);
+
+    const ankle = pt(170, 306);
+    const shoulder = pt(375, lerp(230, 286, p));
+    const hip = pt(lerp(ankle.x, shoulder.x, 0.52), lerp(ankle.y, shoulder.y, 0.52));
+    const knee = pt(lerp(ankle.x, shoulder.x, 0.27), lerp(ankle.y, shoulder.y, 0.27));
+    const head = pt(shoulder.x + 28, shoulder.y - 10);
+    const hand = pt(382, 306);
+    const elbow = solveIK(shoulder, hand, 38, 38, -1);
+
+    drawShoe(ankle, -1);
+    drawLimb(hip, knee, 19, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, 1 - p * 0.65, 0.8);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, (1 - p) * 0.6);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(432, 232, 432, 286);
+    return [phase, 1 - p];
+  },
+
+  'cal-a3-superman-puxada': (t) => {
+    const p = easeWave(t); // 0 = esticado, 1 = peito alto + cotovelos puxados atrás
+    const phase = t < 0.5 ? 'ELEVE O PEITO E PUXE OS COTOVELOS ATRÁS' : 'RETORNE CONTROLADO AO COLCHONETE';
+    drawFloor(320);
+    drawMat(115, 318, 370, 8);
+
+    const ankle = pt(154, 304);
+    const knee = pt(208, 304);
+    const hip = pt(264, 302);
+    const shoulder = pt(354, lerp(298, 272, p));
+    const head = pt(shoulder.x + 26, shoulder.y - 10);
+    const hand = pt(lerp(408, 326, p), lerp(296, 276, p));
+    const elbow = solveIK(shoulder, hand, 32, 30, 1);
+
+    drawShoe(ankle, -1);
+    drawLimb(hip, knee, 20, 15, PAL.frontLimb, p * 0.3);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, p, 0.65);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 12, 10, PAL.frontLimb, p * 0.5);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(392, 250, 326, 245);
+    return [phase, p];
+  },
+
+  'cal-a4-flexao-pike': (t) => {
+    const p = easeWave(t); // 0 = topo, 1 = cabeça descendo
+    const phase = t < 0.5 ? 'DESÇA A TESTA À FRENTE DAS MÃOS' : 'EMPURRE FORTE • OMBROS';
+    drawFloor(320);
+    drawMat(125, 318, 350, 8);
+
+    const ankle = pt(182, 310);
+    const hip = pt(258, lerp(164, 178, p));
+    const knee = pt(lerp(hip.x, ankle.x, 0.5), lerp(hip.y, ankle.y, 0.5));
+    const hand = pt(348, 306);
+    const shoulder = pt(lerp(318, 338, p), lerp(236, 276, p));
+    const head = pt(shoulder.x + 14, shoulder.y + 18);
+    const elbow = solveIK(shoulder, hand, 36, 36, -1);
+
+    drawShoe(ankle, 1);
+    drawLimb(hip, knee, 20, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, p * 0.4, 0.85);
+    drawHead(head, 12.5, 1);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, 1 - p * 0.35);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawJoint(hip); drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(382, 232, 398, 286);
+    return [phase, 1 - p];
+  },
+
+  'cal-a5-cadeira-chinesa': (t) => {
+    const pulse = 0.5 + 0.5 * Math.sin(2 * Math.PI * t * 2);
+    drawFloor(320);
+    // Parede vertical
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(190, 75, 28, 245);
+    ctx.strokeStyle = PAL.equipLight;
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(218, 75); ctx.lineTo(218, 320); ctx.stroke();
+
+    const shoulder = pt(236, 166);
+    const hip = pt(236, 238);
+    const knee = pt(302, 238);
+    const ankle = pt(302, 314);
+    const head = pt(240, 136);
+
+    drawTorso(hip, shoulder, 20, 24);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, pt(268, 224), 10, 8, PAL.frontLimb);
+    drawLimb(hip, knee, 23, 17, PAL.frontLimb, 0.55 + 0.45 * pulse);
+    drawLimb(knee, ankle, 16, 11, PAL.frontLimb);
+    drawShoe(ankle, 1);
+    drawJoint(hip); drawJoint(knee);
+
+    ctx.fillStyle = 'rgba(249, 115, 22, ' + (0.7 + 0.3 * pulse) + ')';
+    ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('ISOMETRIA 90° • QUADRÍCEPS TRAVADOS', 395, 115);
+    return ['ISOMETRIA • 40s A 60s CONTRA A PAREDE', (t + 0.2) % 1];
+  },
+
+  'cal-a6-mergulho-cadeira': (t) => {
+    const p = easeWave(t); // 0 = cima, 1 = baixo
+    const phase = t < 0.5 ? 'DESÇA PRÓXIMO À CADEIRA (90°)' : 'EMPURRE COM O TRÍCEPS';
+    drawFloor(320);
+    drawChair(155, 228, 82, 'left');
+
+    const hand = pt(230, 228);
+    const shoulder = pt(248, lerp(176, 212, p));
+    const hip = pt(256, shoulder.y + 62);
+    const knee = pt(318, hip.y + 4);
+    const ankle = pt(372, 314);
+    const head = pt(shoulder.x + 8, shoulder.y - 24);
+    const elbow = solveIK(shoulder, hand, 32, 32, 1);
+
+    drawShoe(ankle, 1);
+    drawLimb(hip, knee, 20, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, 1 - p * 0.4);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(292, 180, 292, 232);
+    return [phase, 1 - p];
+  },
+
+  'cal-a7-prancha-toque-ombro': (t) => {
+    const phaseIdx = t < 0.5 ? 0 : 1;
+    const wave = easeWave((t * 2) % 1); // toca ombro esquerdo, depois direito
+    const phase = 'TOQUE ALTERNADO NO OMBRO • QUADRIL FIRME';
+    drawFloor(320);
+    drawMat(140, 318, 320, 8);
+
+    // Visão frontal inclinada da prancha alta
+    const footL = pt(274, 242), footR = pt(326, 242);
+    const hipC = pt(300, 198);
+    const shL = pt(266, 176), shR = pt(334, 176);
+    const head = pt(300, 152);
+    const floorHandL = pt(266, 304), floorHandR = pt(334, 304);
+
+    // Pernas ao fundo
+    drawLimb(pt(286, 204), footL, 16, 12, PAL.backLimb);
+    drawLimb(pt(314, 204), footR, 16, 12, PAL.backLimb);
+    drawTorso(hipC, pt(300, 174), 34, 48, 0.5 + 0.45 * wave, 0.45);
+    drawHead(head, 14, 0);
+
+    // Braços alternando toque no ombro oposto
+    const handL = phaseIdx === 0
+      ? pt(lerp(floorHandL.x, shR.x - 4, wave), lerp(floorHandL.y, shR.y + 4, wave))
+      : floorHandL;
+    const handR = phaseIdx === 1
+      ? pt(lerp(floorHandR.x, shL.x + 4, wave), lerp(floorHandR.y, shL.y + 4, wave))
+      : floorHandR;
+
+    const elbowL = pt(lerp(shL.x, handL.x, 0.5) - 10, lerp(shL.y, handL.y, 0.5));
+    const elbowR = pt(lerp(shR.x, handR.x, 0.5) + 10, lerp(shR.y, handR.y, 0.5));
+
+    drawLimb(shL, elbowL, 13, 10, PAL.frontLimb);
+    drawLimb(elbowL, handL, 10, 8, PAL.frontLimb);
+    drawLimb(shR, elbowR, 13, 10, PAL.frontLimb);
+    drawLimb(elbowR, handR, 10, 8, PAL.frontLimb);
+    drawJoint(shL); drawJoint(shR);
+    return [phase, wave];
+  },
+
+  'cal-b1-elevacao-pelvica': (t) => {
+    const p = easeWave(t); // 0 = no chão, 1 = ponte alta
+    const phase = t < 0.5 ? 'ELEVE O QUADRIL APERTANDO GLÚTEOS' : 'DESÇA CONTROLADO SEM RELAXAR';
+    drawFloor(320);
+    drawMat(125, 318, 350, 8);
+
+    const head = pt(174, 294);
+    const shoulder = pt(208, 300);
+    const hip = pt(292, lerp(302, 240, p));
+    const ankle = pt(384, 310);
+    const knee = solveIK(hip, ankle, 60, 60, -1);
+
+    drawTorso(hip, shoulder, 20, 23, p, 0.15);
+    drawHead(head, 13, 0);
+    drawLimb(shoulder, pt(264, 305), 10, 8, PAL.backLimb);
+    drawLimb(hip, knee, 22, 16, PAL.frontLimb, p * 0.7);
+    drawLimb(knee, ankle, 15, 10, PAL.frontLimb);
+    drawShoe(ankle, 1);
+    drawJoint(hip); drawJoint(knee);
+    drawArrow(292, 295, 292, 238);
+    return [phase, p];
+  },
+
+  'cal-b2-remada-invertida': (t) => {
+    const p = easeWave(t); // 0 = pendurado, 1 = peito na mesa
+    const phase = t < 0.5 ? 'PUXE O PEITO ATÉ A BORDA DA MESA' : 'DESCIDA CONTROLADA • CORPO RÍGIDO';
+    drawFloor(320);
+    // Mesa firme
+    ctx.fillStyle = PAL.equip;
+    roundRect(175, 174, 185, 14, 4, true);
+    ctx.strokeStyle = PAL.equipLight; ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(192, 188); ctx.lineTo(192, 320);
+    ctx.moveTo(342, 188); ctx.lineTo(342, 320);
+    ctx.stroke();
+
+    const ankle = pt(412, 314);
+    const shoulder = pt(266, lerp(258, 198, p));
+    const hip = pt(lerp(ankle.x, shoulder.x, 0.5), lerp(ankle.y, shoulder.y, 0.5));
+    const knee = pt(lerp(ankle.x, shoulder.x, 0.25), lerp(ankle.y, shoulder.y, 0.25));
+    const head = pt(shoulder.x - 24, shoulder.y + 8);
+    const hand = pt(268, 186);
+    const elbow = solveIK(shoulder, hand, 36, 36, 1);
+
+    drawShoe(ankle, 1);
+    drawLimb(hip, knee, 20, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 25, p, 0.72);
+    drawHead(head, 13, 0);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, p * 0.5);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(215, 255, 215, 198);
+    return [phase, p];
+  },
+
+  'cal-b3-afundo-alternado': (t) => {
+    const p = easeWave(t); // 0 = em pé, 1 = joelho de trás perto do chão
+    const phase = t < 0.5 ? 'DESÇA O JOELHO DE TRÁS NA VERTICAL' : 'SUBA EMPURRANDO O CALCANHAR DA FRENTE';
+    drawFloor(320);
+
+    const frontFoot = pt(346, 314);
+    const rearFoot = pt(224, 314);
+    const hip = pt(lerp(286, 282, p), lerp(192, 248, p));
+    const frontKnee = solveIK(hip, frontFoot, 62, 62, -1);
+    const rearKnee = solveIK(hip, rearFoot, 62, 62, -1);
+    const shoulder = pt(hip.x + 6, hip.y - 68);
+    const head = pt(shoulder.x + 4, shoulder.y - 24);
+
+    // Perna traseira
+    drawLimb(hip, rearKnee, 19, 14, PAL.backLimb);
+    drawLimb(rearKnee, rearFoot, 14, 10, PAL.backLimb);
+    drawShoe(rearFoot, 1);
+
+    // Perna da frente
+    drawShoe(frontFoot, 1);
+    drawLimb(hip, frontKnee, 22, 16, PAL.frontLimb, p);
+    drawLimb(frontKnee, frontFoot, 15, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, p * 0.4, 0.15);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, pt(shoulder.x + 20, shoulder.y + 34), 11, 8, PAL.frontLimb);
+    drawJoint(hip); drawJoint(frontKnee);
+    drawArrow(392, 185, 392, 245);
+    return [phase, p];
+  },
+
+  'cal-b4-flexao-declinada': (t) => {
+    const p = easeWave(t);
+    const phase = t < 0.5 ? 'PÉS NO ALTO • DESÇA O PEITO SUPERIOR' : 'EMPURRE FORTE • PEITORAL SUPERIOR';
+    drawFloor(320);
+    drawChair(138, 246, 74, 'left');
+    drawMat(245, 318, 220, 8);
+
+    const ankle = pt(198, 240);
+    const shoulder = pt(364, lerp(236, 290, p));
+    const hip = pt(lerp(ankle.x, shoulder.x, 0.52), lerp(ankle.y, shoulder.y, 0.52));
+    const knee = pt(lerp(ankle.x, shoulder.x, 0.27), lerp(ankle.y, shoulder.y, 0.27));
+    const head = pt(shoulder.x + 28, shoulder.y - 8);
+    const hand = pt(372, 306);
+    const elbow = solveIK(shoulder, hand, 36, 36, -1);
+
+    drawShoe(ankle, -1);
+    drawLimb(hip, knee, 19, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, 1 - p * 0.65, 0.85);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, (1 - p) * 0.5);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(422, 238, 422, 290);
+    return [phase, 1 - p];
+  },
+
+  'cal-b5-posterior-deslizante': (t) => {
+    const p = easeWave(t); // 0 = perna estendida, 1 = calcanhar puxado
+    const phase = t < 0.5 ? 'PUXE OS CALCANHARES COM QUADRIL ALTO' : 'DESLIZE DEVAGAR ESTENDENDO A PERNA';
+    drawFloor(320);
+    drawMat(115, 318, 220, 8);
+
+    const head = pt(174, 294);
+    const shoulder = pt(208, 300);
+    const hip = pt(286, 260);
+    const ankle = pt(lerp(402, 344, p), 308);
+    const knee = solveIK(hip, ankle, 60, 60, -1);
+
+    drawTorso(hip, shoulder, 20, 23, 0.35 + p * 0.35, 0.15);
+    drawHead(head, 13, 0);
+    drawLimb(shoulder, pt(260, 305), 10, 8, PAL.backLimb);
+    drawLimb(hip, knee, 22, 16, PAL.frontLimb, p);
+    drawLimb(knee, ankle, 15, 10, PAL.frontLimb, p * 0.45);
+    // Meia deslizante no pé
+    ctx.fillStyle = PAL.orange;
+    ctx.beginPath(); ctx.ellipse(ankle.x + 6, ankle.y + 3, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
+    drawJoint(hip); drawJoint(knee);
+    drawArrow(418, 292, 355, 292);
+    return [phase, p];
+  },
+
+  'cal-b6-rosca-mochila': (t) => {
+    const p = easeWave(t);
+    const phase = t < 0.5 ? 'PUXE A MOCHILA SEM BALANÇAR O TRONCO' : 'DESCIDA CONTROLADA • BÍCEPS';
+    drawFloor(320);
+
+    const ankle = pt(285, 314), knee = pt(287, 254), hip = pt(283, 196);
+    const shoulder = pt(283, 128), head = pt(287, 100);
+    const elbow = pt(286, 172);
+    const ang = lerp(1.38, -0.78, p);
+    const hand = pt(elbow.x + Math.cos(ang) * 44, elbow.y + Math.sin(ang) * 44);
+
+    drawShoe(ankle, 1);
+    drawLimb(hip, knee, 20, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 14, 12, PAL.frontLimb, p);
+    drawLimb(elbow, hand, 11, 8, PAL.frontLimb, p * 0.3);
+    drawBackpack(hand, 0.95);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(348, 208, 348, 145);
+    return [phase, p];
+  },
+
+  'cal-b7-abdominal-infra-solo': (t) => {
+    const p = easeWave(t);
+    const phase = t < 0.5 ? 'ELEVE AS PERNAS • LOMBAR NO SOLO' : 'DESÇA SEM TOCAR OS PÉS NO CHÃO';
+    drawFloor(320);
+    drawMat(130, 318, 340, 8);
+
+    const head = pt(182, 294);
+    const shoulder = pt(214, 298);
+    const hip = pt(296, 300);
+    const ang = lerp(-0.14, -1.42, p);
+    const knee = pt(hip.x + Math.cos(ang) * 58, hip.y + Math.sin(ang) * 58);
+    const ankle = pt(knee.x + Math.cos(ang + 0.1) * 58, knee.y + Math.sin(ang + 0.1) * 58);
+
+    drawTorso(hip, shoulder, 20, 22, p, 0.25);
+    drawHead(head, 13, 0);
+    drawLimb(shoulder, pt(268, 304), 10, 8, PAL.backLimb);
+    drawLimb(hip, knee, 20, 15, PAL.frontLimb, p * 0.35);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawShoe(ankle, -1);
+    drawJoint(hip);
+    drawArrow(405, 275, 345, 195);
+    return [phase, p];
+  },
+
+  'cal-c1-bulgaro-cadeira': (t) => {
+    const p = easeWave(t);
+    const phase = t < 0.5 ? 'DESÇA NA VERTICAL • PÉ TRASEIRO NA CADEIRA' : 'SUBA PELO CALCANHAR DA FRENTE';
+    drawFloor(320);
+    drawChair(140, 246, 75, 'left');
+
+    const hip = pt(lerp(276, 272, p), lerp(192, 244, p));
+    const frontFoot = pt(342, 314);
+    const frontKnee = solveIK(hip, frontFoot, 62, 62, -1);
+    const rearFoot = pt(192, 242);
+    const rearKnee = solveIK(hip, rearFoot, 58, 58, -1);
+
+    const shoulder = pt(hip.x + 10, hip.y - 68);
+    const head = pt(shoulder.x + 8, shoulder.y - 24);
+    const hand = pt(shoulder.x + 22, shoulder.y + 30);
+
+    drawLimb(hip, rearKnee, 19, 14, PAL.backLimb);
+    drawLimb(rearKnee, rearFoot, 14, 10, PAL.backLimb);
+    drawShoe(rearFoot, 1);
+
+    drawShoe(frontFoot, 1);
+    drawLimb(hip, frontKnee, 22, 16, PAL.frontLimb, p);
+    drawLimb(frontKnee, frontFoot, 15, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, p * 0.45, 0.15);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, hand, 11, 8, PAL.frontLimb);
+    drawJoint(hip); drawJoint(frontKnee);
+    drawArrow(392, 185, 392, 245);
+    return [phase, p];
+  },
+
+  'cal-c2-remada-mochila': (t) => {
+    const p = easeWave(t);
+    const phase = t < 0.5 ? 'PUXE A MOCHILA EM DIREÇÃO AO QUADRIL' : 'ALONGUE AS COSTAS NA DESCIDA';
+    drawFloor(320);
+    drawChair(325, 228, 75, 'right');
+
+    const ankle = pt(222, 314);
+    const hip = pt(246, 196);
+    const knee = solveIK(hip, ankle, 58, 58, -1);
+    const shoulder = pt(318, 178);
+    const head = pt(344, 168);
+    const armSupport = pt(348, 226);
+
+    const hand = pt(lerp(312, 276, p), lerp(258, 204, p));
+    const elbow = solveIK(shoulder, hand, 36, 36, 1);
+
+    drawLimb(shoulder, armSupport, 11, 8, PAL.backLimb);
+    drawShoe(ankle, 1);
+    drawLimb(hip, knee, 21, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 15, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 25, p, 0.7);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, p * 0.5);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawBackpack(hand, 0.85);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(270, 260, 245, 208);
+    return [phase, p];
+  },
+
+  'cal-c3-flexao-aberta': (t) => {
+    const p = easeWave(t); // 0 = alto, 1 = baixo
+    const phase = t < 0.5 ? 'MÃOS BEM ABERTAS • ALONGUE O PEITORAL' : 'EMPURRE FECHANDO O PEITO';
+    drawFloor(320);
+    drawMat(140, 318, 320, 8);
+
+    // Visão frontal da flexão aberta
+    const footL = pt(272, 240), footR = pt(328, 240);
+    const shY = lerp(188, 252, p);
+    const hipC = pt(300, lerp(206, 256, p));
+    const head = pt(300, shY - 22);
+
+    drawLimb(pt(286, hipC.y), footL, 16, 12, PAL.backLimb);
+    drawLimb(pt(314, hipC.y), footR, 16, 12, PAL.backLimb);
+    drawTorso(hipC, pt(300, shY), 32, 48, 1 - p * 0.55, 0.85);
+    drawHead(head, 14, 0);
+
+    for (const s of [-1, 1]) {
+      const sh = pt(300 + s * 24, shY);
+      const hand = pt(300 + s * 78, 304);
+      const elbow = solveIK(sh, hand, 40, 40, s);
+      drawLimb(sh, elbow, 13, 10, PAL.frontLimb, (1 - p) * 0.45);
+      drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+      drawJoint(sh); drawJoint(elbow);
+    }
+    drawArrow(300, 178, 300, 242);
+    return [phase, 1 - p];
+  },
+
+  'cal-c4-elevacao-lateral-garrafas': (t) => {
+    const p = easeWave(t);
+    const phase = t < 0.5 ? 'ELEVE AS GARRAFAS ATÉ OS OMBROS' : 'DESÇA DEVAGAR • SEM IMPULSO';
+    drawFloor(320);
+
+    const hip = pt(300, 198);
+    const shoulderC = pt(300, 126);
+    const head = pt(300, 96);
+
+    for (const s of [-1, 1]) {
+      const k = pt(300 + s * 14, 256);
+      const a = pt(300 + s * 16, 314);
+      drawLimb(pt(300 + s * 10, 200), k, 20, 15, PAL.frontLimb);
+      drawLimb(k, a, 15, 10, PAL.frontLimb);
+      drawShoe(a, s);
+    }
+    drawTorso(hip, shoulderC, 26, 36, p * 0.4, 0.9);
+    drawHead(head, 14, 0);
+
+    for (const s of [-1, 1]) {
+      const sh = pt(300 + s * 22, 128);
+      const ang = lerp(Math.PI / 2 - s * 0.16, s === -1 ? Math.PI + 0.04 : -0.04, p);
+      const elbow = pt(sh.x + Math.cos(ang) * 34, sh.y + Math.sin(ang) * 34);
+      const hand = pt(elbow.x + Math.cos(ang - s * 0.22) * 32, elbow.y + Math.sin(ang - s * 0.22) * 32);
+      drawLimb(sh, elbow, 13, 10, PAL.frontLimb, p);
+      drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+      drawBottle(hand, ang, 0.9);
+      drawJoint(sh);
+    }
+    drawArrow(222, 182, 212, 128);
+    drawArrow(378, 182, 388, 128);
+    return [phase, p];
+  },
+
+  'cal-c5-abducao-lateral': (t) => {
+    const p = easeWave(t); // 0 = junta, 1 = aberta 45°
+    const phase = t < 0.5 ? 'ELEVE A PERNA DE CIMA ATÉ 45°' : 'DESÇA CONTROLADO • GLÚTEO MÉDIO';
+    drawFloor(320);
+    drawMat(110, 318, 380, 8);
+
+    const elbow = pt(186, 304);
+    const shoulder = pt(202, 264);
+    const head = pt(186, 238);
+    const hip = pt(286, 292);
+    // Perna de baixo apoiada
+    drawLimb(hip, pt(346, 304), 19, 14, PAL.backLimb);
+    drawLimb(pt(346, 304), pt(406, 306), 14, 10, PAL.backLimb);
+
+    // Perna de cima fazendo abdução
+    const legAng = lerp(0.02, -0.68, p);
+    const kneeTop = pt(hip.x + Math.cos(legAng) * 62, hip.y + Math.sin(legAng) * 62);
+    const ankleTop = pt(kneeTop.x + Math.cos(legAng) * 58, kneeTop.y + Math.sin(legAng) * 58);
+
+    drawTorso(hip, shoulder, 20, 22, p * 0.35, 0.15);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 11, 9, PAL.frontLimb);
+    drawLimb(elbow, pt(216, 304), 9, 8, PAL.frontLimb);
+    drawLimb(hip, kneeTop, 21, 15, PAL.frontLimb, p);
+    drawLimb(kneeTop, ankleTop, 15, 10, PAL.frontLimb);
+    drawShoe(ankleTop, 1);
+    drawJoint(hip);
+    drawArrow(415, 285, 398, 215);
+    return [phase, p];
+  },
+
+  'cal-c6-biset-diamante-escalador': (t) => {
+    const p = easeWave(t);
+    const climber = 0.5 + 0.5 * Math.sin(2 * Math.PI * t * 2);
+    const phase = 'BI-SET SEM DESCANSO: 10 DIAMANTE + 30s ESCALADOR';
+
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2, 52); ctx.lineTo(W / 2, H - 42); ctx.stroke();
+
+    ctx.fillStyle = PAL.cyan; ctx.font = '800 11px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('1. FLEXÃO DIAMANTE (10x)', W * 0.25, 64);
+    ctx.fillStyle = PAL.orange;
+    ctx.fillText('2. ESCALADOR (30s)', W * 0.75, 64);
+
+    ctx.fillStyle = PAL.orange;
+    ctx.beginPath(); ctx.arc(W / 2, 190, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '800 16px sans-serif';
+    ctx.fillText('+', W / 2, 191);
+
+    // LEFT: Flexão diamante
+    drawFloor(320, 18, 282);
+    drawMat(30, 318, 240, 7);
+    {
+      const ankle = pt(56, 306);
+      const sh = pt(222, lerp(236, 284, p));
+      const hip = pt(lerp(ankle.x, sh.x, 0.52), lerp(ankle.y, sh.y, 0.52));
+      const knee = pt(lerp(ankle.x, sh.x, 0.27), lerp(ankle.y, sh.y, 0.27));
+      const hd = pt(sh.x + 22, sh.y - 8);
+      const hand = pt(226, 306);
+      const elbow = solveIK(sh, hand, 34, 34, -1);
+
+      drawShoe(ankle, -1);
+      drawLimb(hip, knee, 17, 13, PAL.frontLimb);
+      drawLimb(knee, ankle, 13, 9, PAL.frontLimb);
+      drawTorso(hip, sh, 17, 21, 1 - p * 0.4, 0.8);
+      drawHead(hd, 11.5, 1);
+      drawLimb(sh, elbow, 12, 9, PAL.frontLimb, 1 - p * 0.25);
+      drawLimb(elbow, hand, 9, 7, PAL.frontLimb);
+      drawJoint(elbow, 3.5);
+    }
+
+    // RIGHT: Escalador (Mountain Climber)
+    drawFloor(320, 318, 582);
+    drawMat(330, 318, 240, 7);
+    {
+      const sh = pt(516, 232);
+      const hip = pt(430, 260);
+      const hd = pt(540, 224);
+      const hand = pt(522, 306);
+      const elbow = pt(518, 270);
+
+      // Perna A alternando joelho ao peito
+      const kneeA = pt(lerp(395, 482, climber), lerp(285, 266, climber));
+      const footA = pt(lerp(354, 466, climber), lerp(306, 294, climber));
+      // Perna B oposta
+      const kneeB = pt(lerp(482, 395, climber), lerp(266, 285, climber));
+      const footB = pt(lerp(466, 354, climber), lerp(294, 306, climber));
+
+      drawLimb(hip, kneeB, 17, 13, PAL.backLimb);
+      drawLimb(kneeB, footB, 13, 9, PAL.backLimb);
+      drawTorso(hip, sh, 17, 21, 0.75, 0.4);
+      drawHead(hd, 11.5, 1);
+      drawLimb(sh, elbow, 11, 9, PAL.frontLimb);
+      drawLimb(elbow, hand, 9, 7, PAL.frontLimb);
+      drawLimb(hip, kneeA, 18, 13, PAL.frontLimb, 0.6);
+      drawLimb(kneeA, footA, 13, 9, PAL.frontLimb);
+      drawShoe(footA, -1);
+    }
+    return [phase, p];
+  },
+
+  'cal-c7-abdominal-bicicleta': (t) => {
+    const wave = 0.5 + 0.5 * Math.sin(2 * Math.PI * t);
+    const phase = 'ALTERNE JOELHO E COTOVELO OPOSTO';
+    drawFloor(320);
+    drawMat(125, 318, 350, 8);
+
+    const hip = pt(292, 300);
+    const shoulder = pt(226, 266);
+    const head = pt(204, 248);
+
+    // Perna A e Perna B alternando extensão x flexão
+    const kneeA = pt(lerp(348, 308, wave), lerp(290, 248, wave));
+    const footA = pt(lerp(408, 356, wave), lerp(280, 254, wave));
+    const kneeB = pt(lerp(308, 348, wave), lerp(248, 290, wave));
+    const footB = pt(lerp(356, 408, wave), lerp(254, 280, wave));
+
+    drawLimb(hip, kneeB, 19, 14, PAL.backLimb);
+    drawLimb(kneeB, footB, 14, 10, PAL.backLimb);
+    drawShoe(footB, 1);
+
+    drawTorso(hip, shoulder, 20, 23, 0.65 + 0.35 * Math.abs(wave - 0.5) * 2, 0.5);
+    drawHead(head, 13, 1);
+    // Braço flexionado atrás da cabeça girando levemente
+    const elbow = pt(lerp(246, 272, wave), lerp(238, 244, wave));
+    drawLimb(shoulder, elbow, 11, 8, PAL.frontLimb);
+    drawLimb(elbow, pt(head.x + 6, head.y - 4), 8, 7, PAL.frontLimb);
+
+    drawLimb(hip, kneeA, 20, 15, PAL.frontLimb, wave * 0.4);
+    drawLimb(kneeA, footA, 14, 10, PAL.frontLimb);
+    drawShoe(footA, 1);
+    drawJoint(hip);
+    return [phase, wave];
   }
 };
 
