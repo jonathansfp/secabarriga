@@ -1239,79 +1239,166 @@ const SCENES = {
 
   'cal-a2-flexao-tradicional': (t) => {
     const p = easeWave(t); // 0 = alto, 1 = peito perto do chão
-    const phase = t < 0.5 ? 'DESÇA O PEITO CONTROLADO • CORPO RETO' : 'EMPURRE O CHÃO • PEITORAL E TRÍCEPS';
+    const phase = t < 0.5 ? 'DESÇA O PEITO CONTROLADO • COTOVELOS A 45°' : 'EMPURRE O CHÃO • PEITORAL E TRÍCEPS';
     drawFloor(320);
-    drawMat(120, 318, 360, 8);
+    drawMat(100, 318, 400, 8);
 
-    const ankle = pt(170, 306);
-    const shoulder = pt(375, lerp(230, 286, p));
+    // Dica de variação para iniciantes
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    roundRect(18, 56, 224, 24, 8, true);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1;
+    roundRect(18, 56, 224, 24, 8, false, true);
+    ctx.fillStyle = PAL.cyan;
+    ctx.font = '700 10.5px -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('OPÇÃO INICIANTE: JOELHOS NO CHÃO', 28, 68);
+
+    const ankle = pt(138, 306);
+    const shoulder = pt(390, lerp(206, 282, p));
     const hip = pt(lerp(ankle.x, shoulder.x, 0.52), lerp(ankle.y, shoulder.y, 0.52));
     const knee = pt(lerp(ankle.x, shoulder.x, 0.27), lerp(ankle.y, shoulder.y, 0.27));
-    const head = pt(shoulder.x + 28, shoulder.y - 10);
-    const hand = pt(382, 306);
-    const elbow = solveIK(shoulder, hand, 38, 38, -1);
+    const neck = pt(shoulder.x + 12, shoulder.y - 3);
+    const head = pt(shoulder.x + 26, shoulder.y - 8);
+    const hand = pt(390, 306);
+    const elbow = solveIK(shoulder, hand, 42, 42, 1); // Dobra PARA TRÁS (em direção ao quadril)
 
+    // Braço distante (sombreado)
+    const farSh = pt(shoulder.x - 10, shoulder.y - 4);
+    const farHand = pt(hand.x - 10, hand.y - 2);
+    const farElbow = solveIK(farSh, farHand, 42, 42, 1);
+    drawLimb(farSh, farElbow, 11, 9, PAL.backLimb);
+    drawLimb(farElbow, farHand, 9, 7, PAL.backLimb);
+
+    // Corpo e pernas
     drawShoe(ankle, -1);
     drawLimb(hip, knee, 19, 15, PAL.frontLimb);
     drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
     drawTorso(hip, shoulder, 20, 24, 1 - p * 0.65, 0.8);
+    drawLimb(shoulder, neck, 9, 8, PAL.torso);
     drawHead(head, 13, 1);
+
+    // Braço próximo + palma no colchonete
     drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, (1 - p) * 0.6);
     drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    ctx.fillStyle = PAL.cyan;
+    roundRect(hand.x - 4, hand.y - 2, 18, 5, 2, true);
     drawJoint(shoulder); drawJoint(elbow);
-    drawArrow(432, 232, 432, 286);
+    drawArrow(445, 210, 445, 282);
     return [phase, 1 - p];
   },
 
   'cal-a3-superman-puxada': (t) => {
-    const p = easeWave(t); // 0 = esticado, 1 = peito alto + cotovelos puxados atrás
-    const phase = t < 0.5 ? 'ELEVE O PEITO E PUXE OS COTOVELOS ATRÁS' : 'RETORNE CONTROLADO AO COLCHONETE';
-    drawFloor(320);
-    drawMat(115, 318, 370, 8);
+    const p = easeWave(t); // 0 = braços estendidos (Y), 1 = puxado atrás (W)
+    const phase = t < 0.5 ? 'PUXE OS COTOVELOS PARA TRÁS (Y → W)' : 'ESTENDA OS BRAÇOS À FRENTE • COSTAS FIRMES';
+    ctx.fillStyle = PAL.bg;
+    ctx.fillRect(0, 44, W, H - 80);
 
-    const ankle = pt(154, 304);
-    const knee = pt(208, 304);
-    const hip = pt(264, 302);
-    const shoulder = pt(354, lerp(298, 272, p));
-    const head = pt(shoulder.x + 26, shoulder.y - 10);
-    const hand = pt(lerp(408, 326, p), lerp(296, 276, p));
-    const elbow = solveIK(shoulder, hand, 32, 30, 1);
+    // Vista de cima: colchonete retangular
+    ctx.fillStyle = '#13243e';
+    roundRect(105, 92, 390, 204, 12, true);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 2;
+    roundRect(105, 92, 390, 204, 12, false, true);
 
-    drawShoe(ankle, -1);
-    drawLimb(hip, knee, 20, 15, PAL.frontLimb, p * 0.3);
-    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
-    drawTorso(hip, shoulder, 20, 24, p, 0.65);
-    drawHead(head, 13, 1);
-    drawLimb(shoulder, elbow, 12, 10, PAL.frontLimb, p * 0.5);
-    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
-    drawJoint(shoulder); drawJoint(elbow);
-    drawArrow(392, 250, 326, 245);
+    // Legenda clara vista superior
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    roundRect(18, 54, 272, 24, 8, true);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1;
+    roundRect(18, 54, 272, 24, 8, false, true);
+    ctx.fillStyle = PAL.cyan;
+    ctx.font = '700 10.5px -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('VISTA DE CIMA • DEITADO DE BRUÇOS (Y → W)', 28, 66);
+
+    const cy = 194;
+    const hipC = pt(255, cy);
+    const shC = pt(364, cy);
+
+    // Pernas estendidas vistas de cima
+    for (const s of [-1, 1]) {
+      const hipS = pt(255, cy + s * 11);
+      const foot = pt(138, cy + s * 16);
+      drawLimb(hipS, foot, 19, 12, PAL.frontLimb, p * 0.25);
+      ctx.fillStyle = PAL.cyan;
+      ctx.beginPath(); ctx.ellipse(foot.x - 5, foot.y, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Tronco (costas para cima, brilho laranja nos dorsais)
+    drawTorso(hipC, shC, 26, 38, 0.25 + 0.75 * p, 0.65);
+
+    // Cabeça voltada para baixo (nuca visível)
+    ctx.fillStyle = PAL.skin;
+    ctx.beginPath(); ctx.arc(398, cy, 13.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = PAL.cyan; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(398, cy, 12, -Math.PI * 0.35, Math.PI * 0.35); ctx.stroke();
+
+    // Braços simétricos (Y estendido -> W puxado nas costelas)
+    for (const s of [-1, 1]) {
+      const sh = pt(360, cy + s * 22);
+      const elbow = pt(lerp(412, 320, p), cy + s * lerp(34, 58, p));
+      const hand = pt(lerp(458, 376, p), cy + s * lerp(44, 68, p));
+      drawLimb(sh, elbow, 13, 10, PAL.frontLimb, p * 0.6);
+      drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+      drawJoint(sh); drawJoint(elbow);
+      // Setas mostrando puxada dos cotovelos para trás
+      drawArrow(415, cy + s * 78, 330, cy + s * 78);
+    }
     return [phase, p];
   },
 
   'cal-a4-flexao-pike': (t) => {
-    const p = easeWave(t); // 0 = topo, 1 = cabeça descendo
-    const phase = t < 0.5 ? 'DESÇA A TESTA À FRENTE DAS MÃOS' : 'EMPURRE FORTE • OMBROS';
+    const p = easeWave(t); // 0 = topo, 1 = cabeça descendo à frente das mãos
+    const phase = t < 0.5 ? 'DESÇA A TESTA À FRENTE DAS MÃOS' : 'EMPURRE FORTE • OMBROS E TRÍCEPS';
     drawFloor(320);
-    drawMat(125, 318, 350, 8);
+    drawMat(105, 318, 390, 8);
 
-    const ankle = pt(182, 310);
-    const hip = pt(258, lerp(164, 178, p));
+    // Legenda clara no topo direito
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    roundRect(384, 56, 198, 24, 8, true);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1;
+    roundRect(384, 56, 198, 24, 8, false, true);
+    ctx.fillStyle = PAL.cyan;
+    ctx.font = '700 10.5px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TESTA À FRENTE DAS MÃOS', 483, 68);
+
+    const ankle = pt(152, 308);
+    const hip = pt(254, lerp(124, 146, p));
     const knee = pt(lerp(hip.x, ankle.x, 0.5), lerp(hip.y, ankle.y, 0.5));
-    const hand = pt(348, 306);
-    const shoulder = pt(lerp(318, 338, p), lerp(236, 276, p));
-    const head = pt(shoulder.x + 14, shoulder.y + 18);
-    const elbow = solveIK(shoulder, hand, 36, 36, -1);
+    const hand = pt(372, 306);
+    const shoulder = pt(lerp(336, 368, p), lerp(224, 276, p));
+    const head = pt(shoulder.x + 24, shoulder.y + 15);
+    const elbow = solveIK(shoulder, hand, 46, 46, 1); // Dobra PARA TRÁS (em direção ao quadril)
+
+    // Braço distante
+    const farSh = pt(shoulder.x - 10, shoulder.y - 4);
+    const farHand = pt(hand.x - 10, hand.y - 2);
+    const farElbow = solveIK(farSh, farHand, 46, 46, 1);
+    drawLimb(farSh, farElbow, 11, 9, PAL.backLimb);
+    drawLimb(farElbow, farHand, 9, 7, PAL.backLimb);
+
+    // Marcador sutil onde a cabeça aponta no colchonete
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(410, 308, 6, 0, Math.PI * 2); ctx.stroke();
 
     drawShoe(ankle, 1);
     drawLimb(hip, knee, 20, 15, PAL.frontLimb);
     drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
     drawTorso(hip, shoulder, 20, 24, p * 0.4, 0.85);
     drawHead(head, 12.5, 1);
-    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, 1 - p * 0.35);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, 0.35 + 0.65 * p);
     drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    ctx.fillStyle = PAL.cyan;
+    roundRect(hand.x - 4, hand.y - 2, 18, 5, 2, true);
     drawJoint(hip); drawJoint(shoulder); drawJoint(elbow);
-    drawArrow(382, 232, 398, 286);
+    drawArrow(392, 224, 418, 286);
     return [phase, 1 - p];
   },
 
@@ -1373,41 +1460,55 @@ const SCENES = {
   },
 
   'cal-a7-prancha-toque-ombro': (t) => {
-    const phaseIdx = t < 0.5 ? 0 : 1;
-    const wave = easeWave((t * 2) % 1); // toca ombro esquerdo, depois direito
+    const wave = easeWave((t * 2) % 1); // toca e volta 2x por ciclo
     const phase = 'TOQUE ALTERNADO NO OMBRO • QUADRIL FIRME';
     drawFloor(320);
-    drawMat(140, 318, 320, 8);
+    drawMat(105, 318, 390, 8);
 
-    // Visão frontal inclinada da prancha alta
-    const footL = pt(274, 242), footR = pt(326, 242);
-    const hipC = pt(300, 198);
-    const shL = pt(266, 176), shR = pt(334, 176);
-    const head = pt(300, 152);
-    const floorHandL = pt(266, 304), floorHandR = pt(334, 304);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    roundRect(18, 56, 232, 24, 8, true);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1;
+    roundRect(18, 56, 232, 24, 8, false, true);
+    ctx.fillStyle = PAL.cyan;
+    ctx.font = '700 10.5px -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('PRANCHA ALTA • ALTERNE OS BRAÇOS', 28, 68);
 
-    // Pernas ao fundo
-    drawLimb(pt(286, 204), footL, 16, 12, PAL.backLimb);
-    drawLimb(pt(314, 204), footR, 16, 12, PAL.backLimb);
-    drawTorso(hipC, pt(300, 174), 34, 48, 0.5 + 0.45 * wave, 0.45);
-    drawHead(head, 14, 0);
+    const ankle = pt(145, 306);
+    const shoulder = pt(385, 214);
+    const hip = pt(lerp(ankle.x, shoulder.x, 0.52), lerp(ankle.y, shoulder.y, 0.52));
+    const knee = pt(lerp(ankle.x, shoulder.x, 0.27), lerp(ankle.y, shoulder.y, 0.27));
+    const neck = pt(shoulder.x + 12, shoulder.y - 4);
+    const head = pt(shoulder.x + 26, shoulder.y - 9);
 
-    // Braços alternando toque no ombro oposto
-    const handL = phaseIdx === 0
-      ? pt(lerp(floorHandL.x, shR.x - 4, wave), lerp(floorHandL.y, shR.y + 4, wave))
-      : floorHandL;
-    const handR = phaseIdx === 1
-      ? pt(lerp(floorHandR.x, shL.x + 4, wave), lerp(floorHandR.y, shL.y + 4, wave))
-      : floorHandR;
+    // Braço de apoio firme no colchonete
+    drawLimb(pt(shoulder.x - 6, shoulder.y), pt(380, 306), 12, 9, PAL.backLimb);
 
-    const elbowL = pt(lerp(shL.x, handL.x, 0.5) - 10, lerp(shL.y, handL.y, 0.5));
-    const elbowR = pt(lerp(shR.x, handR.x, 0.5) + 10, lerp(shR.y, handR.y, 0.5));
+    // Corpo reto de prancha
+    drawShoe(ankle, -1);
+    drawLimb(hip, knee, 19, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, 0.45 + 0.55 * wave, 0.4);
+    drawLimb(shoulder, neck, 9, 8, PAL.torso);
+    drawHead(head, 13, 1);
 
-    drawLimb(shL, elbowL, 13, 10, PAL.frontLimb);
-    drawLimb(elbowL, handL, 10, 8, PAL.frontLimb);
-    drawLimb(shR, elbowR, 13, 10, PAL.frontLimb);
-    drawLimb(elbowR, handR, 10, 8, PAL.frontLimb);
-    drawJoint(shL); drawJoint(shR);
+    // Braço ativo subindo do chão para tocar o ombro oposto
+    const handStart = pt(390, 306);
+    const handTap = pt(shoulder.x + 2, shoulder.y + 4);
+    const hand = pt(lerp(handStart.x, handTap.x, wave), lerp(handStart.y, handTap.y, wave));
+    const elbow = solveIK(shoulder, hand, 46, 46, 1);
+    drawLimb(shoulder, elbow, 12, 10, PAL.frontLimb);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    drawJoint(shoulder); drawJoint(elbow);
+
+    if (wave > 0.72) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, ' + ((wave - 0.72) * 3.5) + ')';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(handTap.x, handTap.y, 12, 0, Math.PI * 2); ctx.stroke();
+    }
+    drawArrow(432, 294, 422, 224);
     return [phase, wave];
   },
 
@@ -1501,51 +1602,91 @@ const SCENES = {
     const p = easeWave(t);
     const phase = t < 0.5 ? 'PÉS NO ALTO • DESÇA O PEITO SUPERIOR' : 'EMPURRE FORTE • PEITORAL SUPERIOR';
     drawFloor(320);
-    drawChair(138, 246, 74, 'left');
-    drawMat(245, 318, 220, 8);
+    drawChair(130, 246, 76, 'left');
+    drawMat(245, 318, 240, 8);
 
-    const ankle = pt(198, 240);
-    const shoulder = pt(364, lerp(236, 290, p));
+    const ankle = pt(194, 240);
+    const shoulder = pt(378, lerp(224, 284, p));
     const hip = pt(lerp(ankle.x, shoulder.x, 0.52), lerp(ankle.y, shoulder.y, 0.52));
     const knee = pt(lerp(ankle.x, shoulder.x, 0.27), lerp(ankle.y, shoulder.y, 0.27));
-    const head = pt(shoulder.x + 28, shoulder.y - 8);
-    const hand = pt(372, 306);
-    const elbow = solveIK(shoulder, hand, 36, 36, -1);
+    const neck = pt(shoulder.x + 12, shoulder.y - 3);
+    const head = pt(shoulder.x + 26, shoulder.y - 8);
+    const hand = pt(380, 306);
+    const elbow = solveIK(shoulder, hand, 40, 40, 1); // Dobra PARA TRÁS
+
+    const farSh = pt(shoulder.x - 10, shoulder.y - 4);
+    const farHand = pt(hand.x - 10, hand.y - 2);
+    const farElbow = solveIK(farSh, farHand, 40, 40, 1);
+    drawLimb(farSh, farElbow, 11, 9, PAL.backLimb);
+    drawLimb(farElbow, farHand, 9, 7, PAL.backLimb);
 
     drawShoe(ankle, -1);
     drawLimb(hip, knee, 19, 15, PAL.frontLimb);
     drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
     drawTorso(hip, shoulder, 20, 24, 1 - p * 0.65, 0.85);
+    drawLimb(shoulder, neck, 9, 8, PAL.torso);
     drawHead(head, 13, 1);
     drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, (1 - p) * 0.5);
     drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    ctx.fillStyle = PAL.cyan;
+    roundRect(hand.x - 4, hand.y - 2, 18, 5, 2, true);
     drawJoint(shoulder); drawJoint(elbow);
-    drawArrow(422, 238, 422, 290);
+    drawArrow(436, 224, 436, 286);
     return [phase, 1 - p];
   },
 
   'cal-b5-posterior-deslizante': (t) => {
-    const p = easeWave(t); // 0 = perna estendida, 1 = calcanhar puxado
-    const phase = t < 0.5 ? 'PUXE OS CALCANHARES COM QUADRIL ALTO' : 'DESLIZE DEVAGAR ESTENDENDO A PERNA';
+    const p = easeWave(t); // 0 = perna estendida, 1 = calcanhar puxado sob o glúteo
+    const phase = t < 0.5 ? 'PUXE OS CALCANHARES COM QUADRIL ALTO' : 'DESLIZE DEVAGAR ESTENDENDO AS PERNAS';
     drawFloor(320);
-    drawMat(115, 318, 220, 8);
+    // Colchonete apenas para as costas (esquerda)
+    drawMat(95, 318, 210, 8);
+    // Faixa de piso liso à direita
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.fillRect(314, 314, 190, 6);
 
-    const head = pt(174, 294);
-    const shoulder = pt(208, 300);
-    const hip = pt(286, 260);
-    const ankle = pt(lerp(402, 344, p), 308);
-    const knee = solveIK(hip, ankle, 60, 60, -1);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    roundRect(272, 56, 308, 24, 8, true);
+    ctx.strokeStyle = 'rgba(249, 115, 22, 0.4)';
+    ctx.lineWidth = 1;
+    roundRect(272, 56, 308, 24, 8, false, true);
+    ctx.fillStyle = '#fdba74';
+    ctx.font = '700 10.5px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('DESLIZE NO PISO LISO COM PANO OU MEIA', 426, 68);
 
-    drawTorso(hip, shoulder, 20, 23, 0.35 + p * 0.35, 0.15);
+    const head = pt(154, 294);
+    const neck = pt(172, 299);
+    const shoulder = pt(192, 301);
+    const hip = pt(276, lerp(272, 238, p));
+    const ankle = pt(lerp(452, 344, p), 304);
+    const knee = solveIK(hip, ankle, 76, 74, -1);
+
+    drawTorso(hip, shoulder, 20, 23, 0.35 + p * 0.45, 0.15);
+    drawLimb(shoulder, neck, 10, 8, PAL.torso);
     drawHead(head, 13, 0);
-    drawLimb(shoulder, pt(260, 305), 10, 8, PAL.backLimb);
-    drawLimb(hip, knee, 22, 16, PAL.frontLimb, p);
-    drawLimb(knee, ankle, 15, 10, PAL.frontLimb, p * 0.45);
-    // Meia deslizante no pé
+    // Braços apoiados no colchonete
+    drawLimb(shoulder, pt(268, 306), 10, 8, PAL.backLimb);
+
+    // Perna ativa deslizando com destaque no posterior
+    drawLimb(hip, knee, 22, 16, PAL.frontLimb, 0.25 + 0.75 * p);
+    drawLimb(knee, ankle, 15, 10, PAL.frontLimb, p * 0.4);
+
+    // Trilha de deslizamento no chão
+    ctx.strokeStyle = 'rgba(249, 115, 22, 0.45)';
+    ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ankle.x + 18, 312); ctx.lineTo(474, 312); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Pano / meia dobrada sob o calcanhar
     ctx.fillStyle = PAL.orange;
-    ctx.beginPath(); ctx.ellipse(ankle.x + 6, ankle.y + 3, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
+    roundRect(ankle.x - 10, 308, 26, 8, 3, true);
+    ctx.strokeStyle = PAL.plateRim; ctx.lineWidth = 1.5;
+    roundRect(ankle.x - 10, 308, 26, 8, 3, false, true);
+
     drawJoint(hip); drawJoint(knee);
-    drawArrow(418, 292, 355, 292);
+    drawArrow(462, 276, 368, 276);
     return [phase, p];
   },
 
@@ -1659,31 +1800,86 @@ const SCENES = {
   },
 
   'cal-c3-flexao-aberta': (t) => {
-    const p = easeWave(t); // 0 = alto, 1 = baixo
-    const phase = t < 0.5 ? 'MÃOS BEM ABERTAS • ALONGUE O PEITORAL' : 'EMPURRE FECHANDO O PEITO';
-    drawFloor(320);
-    drawMat(140, 318, 320, 8);
-
-    // Visão frontal da flexão aberta
-    const footL = pt(272, 240), footR = pt(328, 240);
-    const shY = lerp(188, 252, p);
-    const hipC = pt(300, lerp(206, 256, p));
-    const head = pt(300, shY - 22);
-
-    drawLimb(pt(286, hipC.y), footL, 16, 12, PAL.backLimb);
-    drawLimb(pt(314, hipC.y), footR, 16, 12, PAL.backLimb);
-    drawTorso(hipC, pt(300, shY), 32, 48, 1 - p * 0.55, 0.85);
-    drawHead(head, 14, 0);
-
-    for (const s of [-1, 1]) {
-      const sh = pt(300 + s * 24, shY);
-      const hand = pt(300 + s * 78, 304);
-      const elbow = solveIK(sh, hand, 40, 40, s);
-      drawLimb(sh, elbow, 13, 10, PAL.frontLimb, (1 - p) * 0.45);
-      drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
-      drawJoint(sh); drawJoint(elbow);
+    // Onda com pausa explícita de ~1s embaixo
+    let p = 0;
+    let phase = '';
+    if (t < 0.30) {
+      p = 0.5 - 0.5 * Math.cos(Math.PI * (t / 0.30));
+      phase = 'DESCIDA LENTA • MÃOS BEM ABERTAS';
+    } else if (t < 0.58) {
+      p = 1;
+      phase = 'PAUSA 1s EMBAIXO • ALONGANDO O PEITORAL';
+    } else if (t < 0.88) {
+      p = 0.5 + 0.5 * Math.cos(Math.PI * ((t - 0.58) / 0.30));
+      phase = 'EMPURRE FORTE • FECHANDO O PEITO';
+    } else {
+      p = 0;
+      phase = 'EXTENSÃO NO TOPO • PRÓXIMA REP';
     }
-    drawArrow(300, 178, 300, 242);
+
+    drawFloor(320);
+    drawMat(100, 318, 400, 8);
+
+    // Quadro-guia no canto superior esquerdo mostrando abertura das mãos (1,5x ombros)
+    ctx.fillStyle = 'rgba(17, 28, 51, 0.92)';
+    roundRect(18, 54, 196, 82, 10, true);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1.5;
+    roundRect(18, 54, 196, 82, 10, false, true);
+    ctx.fillStyle = PAL.cyan;
+    ctx.font = '800 10.5px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('MÃOS ABERTAS (1,5x OMBROS)', 116, 70);
+    // Mini diagrama superior: ombros no centro + mãos largas para fora
+    ctx.strokeStyle = PAL.torso; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(92, 106); ctx.lineTo(140, 106); ctx.stroke();
+    ctx.fillStyle = PAL.orange;
+    ctx.beginPath(); ctx.arc(54, 106, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(178, 106, 8, 0, Math.PI * 2); ctx.fill();
+    drawArrow(84, 106, 65, 106);
+    drawArrow(148, 106, 167, 106);
+    ctx.fillStyle = PAL.muted; ctx.font = '700 9.5px sans-serif';
+    ctx.fillText('OMBROS', 116, 124);
+
+    // Pausa embaixo badge pulsante
+    if (t >= 0.30 && t < 0.58) {
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.2)';
+      roundRect(305, 168, 162, 26, 8, true);
+      ctx.strokeStyle = PAL.orange; ctx.lineWidth = 1.5;
+      roundRect(305, 168, 162, 26, 8, false, true);
+      ctx.fillStyle = '#fdba74';
+      ctx.font = '800 11px -apple-system, sans-serif';
+      ctx.fillText('⏸ PAUSA 1s EMBAIXO', 386, 181);
+    }
+
+    const ankle = pt(138, 306);
+    const shoulder = pt(390, lerp(212, 286, p));
+    const hip = pt(lerp(ankle.x, shoulder.x, 0.52), lerp(ankle.y, shoulder.y, 0.52));
+    const knee = pt(lerp(ankle.x, shoulder.x, 0.27), lerp(ankle.y, shoulder.y, 0.27));
+    const neck = pt(shoulder.x + 12, shoulder.y - 3);
+    const head = pt(shoulder.x + 26, shoulder.y - 8);
+    const hand = pt(390, 306);
+    const elbow = solveIK(shoulder, hand, 42, 42, 1); // Dobra PARA TRÁS
+
+    const farSh = pt(shoulder.x - 10, shoulder.y - 4);
+    const farHand = pt(hand.x - 10, hand.y - 2);
+    const farElbow = solveIK(farSh, farHand, 42, 42, 1);
+    drawLimb(farSh, farElbow, 11, 9, PAL.backLimb);
+    drawLimb(farElbow, farHand, 9, 7, PAL.backLimb);
+
+    drawShoe(ankle, -1);
+    drawLimb(hip, knee, 19, 15, PAL.frontLimb);
+    drawLimb(knee, ankle, 14, 10, PAL.frontLimb);
+    drawTorso(hip, shoulder, 20, 24, 0.2 + 0.8 * p, 0.82);
+    drawLimb(shoulder, neck, 9, 8, PAL.torso);
+    drawHead(head, 13, 1);
+    drawLimb(shoulder, elbow, 13, 10, PAL.frontLimb, 0.25 + 0.65 * p);
+    drawLimb(elbow, hand, 10, 8, PAL.frontLimb);
+    ctx.fillStyle = PAL.cyan;
+    roundRect(hand.x - 4, hand.y - 2, 18, 5, 2, true);
+    drawJoint(shoulder); drawJoint(elbow);
+    drawArrow(445, 214, 445, 286);
     return [phase, 1 - p];
   },
 
@@ -1773,14 +1969,16 @@ const SCENES = {
     // LEFT: Flexão diamante
     drawFloor(320, 18, 282);
     drawMat(30, 318, 240, 7);
+    ctx.fillStyle = PAL.muted; ctx.font = '700 10px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('◇ MÃOS JUNTAS SOB O PEITO', W * 0.25, 82);
     {
       const ankle = pt(56, 306);
-      const sh = pt(222, lerp(236, 284, p));
+      const sh = pt(222, lerp(224, 284, p));
       const hip = pt(lerp(ankle.x, sh.x, 0.52), lerp(ankle.y, sh.y, 0.52));
       const knee = pt(lerp(ankle.x, sh.x, 0.27), lerp(ankle.y, sh.y, 0.27));
       const hd = pt(sh.x + 22, sh.y - 8);
-      const hand = pt(226, 306);
-      const elbow = solveIK(sh, hand, 34, 34, -1);
+      const hand = pt(224, 306);
+      const elbow = solveIK(sh, hand, 36, 36, 1); // Dobra PARA TRÁS
 
       drawShoe(ankle, -1);
       drawLimb(hip, knee, 17, 13, PAL.frontLimb);
