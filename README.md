@@ -1,6 +1,6 @@
 # Treino Full Body 3x — Secar Barriga & Ganhar Massa
 
-Guia interativo de musculação **Full Body 3x por semana** (Treino A, Treino B e Treino C) com dois modos integrados — **Academia** e **Calistenia (Em Casa)** — somando **42 GIFs animados** demonstrando cada exercício, infográfico resumo, controle de séries e carga (`localStorage`), cronômetro de descanso integrado e calculadora de proteína e hidratação.
+Guia interativo de musculação **Full Body 3x por semana** (Treino A, Treino B e Treino C) em **tema claro (padrão) com alternador para modo escuro**, dois modos integrados — **Academia** e **Calistenia (Em Casa)** — somando **42 GIFs animados** demonstrando cada exercício, **contador de tempo individual por exercício com alerta sonoro ao finalizar**, cronômetro de descanso, controle de séries e carga (`localStorage`), infográfico resumo e calculadora de proteína e hidratação.
 
 - **Acesse online (GitHub Pages):** https://jonathansfp.github.io/secabarriga/
 - **Repositório:** https://github.com/jonathansfp/secabarriga

@@ -1,25 +1,87 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1120" />
-  <meta name="description" content="Treino Full Body 3x por semana para secar barriga e ganhar massa muscular, com 21 GIFs animados, timer de descanso, controle de séries e carga." />
+  <meta name="theme-color" content="#f1f5f9" id="meta-theme-color" />
+  <meta name="description" content="Treino Full Body 3x por semana para secar barriga e ganhar massa muscular, com 42 GIFs animados, contador de tempo por exercício, timer de descanso, controle de séries e carga." />
   <title>Treino Full Body 3x — Secar Barriga &amp; Ganhar Massa</title>
   <style>
     :root {
+      --bg: #f1f5f9;
+      --bg-soft: #f8fafc;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --accent-a: #0284c7;
+      --accent-b: #ea580c;
+      --accent-c: #7c3aed;
+      --accent-green: #16a34a;
+      --on-accent: #ffffff;
+      --border: #dbe4f0;
+      --hover-tint: rgba(15, 23, 42, 0.05);
+      --header-bg: radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.14), transparent 52%),
+                  radial-gradient(circle at 86% 15%, rgba(249, 115, 22, 0.12), transparent 48%),
+                  linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      --tabs-bg: rgba(255, 255, 255, 0.92);
+      --tabs-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --card-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --track-bg: #e2e8f0;
+      --cue-bg: #f1f5f9;
+      --plank-text: #c2410c;
+      --danger-text: #dc2626;
+      --placeholder: #94a3b8;
+      --cardio-bg: linear-gradient(135deg, #fff7ed, #ffffff);
+      --cardio-done-bg: linear-gradient(135deg, #f0fdf4, #ffffff);
+      --cardio-title: #c2410c;
+      --calc-bg: linear-gradient(135deg, #f0fdf4, #ffffff);
+      --dock-bg: rgba(255, 255, 255, 0.96);
+      --dock-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+      --modal-backdrop: rgba(15, 23, 42, 0.65);
+      --ex-timer-bg: #f8fafc;
+      --ex-timer-running-bg: rgba(2, 132, 199, 0.08);
+      --ex-timer-done-bg: rgba(22, 163, 74, 0.12);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
       --bg: #0b1120;
       --bg-soft: #0f172a;
       --card: #162033;
       --card-hover: #1c2942;
       --text: #f8fafc;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
       --accent-a: #38bdf8;
       --accent-b: #f97316;
       --accent-c: #a855f7;
       --accent-green: #22c55e;
+      --on-accent: #0b1120;
       --border: #263449;
-      --radius: 16px;
+      --hover-tint: rgba(255, 255, 255, 0.04);
+      --header-bg: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.2), transparent 55%),
+                  radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.18), transparent 50%),
+                  linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      --tabs-bg: rgba(15, 23, 42, 0.92);
+      --tabs-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      --card-shadow: none;
+      --track-bg: #0b1120;
+      --cue-bg: rgba(11, 17, 32, 0.55);
+      --plank-text: #fdba74;
+      --danger-text: #fca5a5;
+      --placeholder: #475569;
+      --cardio-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(15, 23, 42, 0.95));
+      --cardio-done-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(15, 23, 42, 0.95));
+      --cardio-title: #fdba74;
+      --calc-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.1), var(--card));
+      --dock-bg: rgba(15, 23, 42, 0.96);
+      --dock-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      --modal-backdrop: rgba(5, 8, 18, 0.88);
+      --ex-timer-bg: #0f172a;
+      --ex-timer-running-bg: rgba(56, 189, 248, 0.12);
+      --ex-timer-done-bg: rgba(34, 197, 94, 0.14);
     }
 
     * {
@@ -44,28 +106,59 @@
 
     /* Header */
     header {
-      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.2), transparent 55%),
-                  radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.18), transparent 50%),
-                  linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
-      padding: 2rem 1rem 1.5rem;
+      background: var(--header-bg);
+      padding: 1.75rem 1rem 1.5rem;
       text-align: center;
       border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
     }
 
     .brand-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.25rem 0.75rem;
+      padding: 0.3rem 0.78rem;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(2, 132, 199, 0.12);
+      border: 1px solid rgba(2, 132, 199, 0.32);
       color: var(--accent-a);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 0.65rem;
+    }
+
+    .header-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--card-shadow);
+    }
+
+    .header-pill-btn:hover {
+      border-color: var(--accent-a);
+      color: var(--accent-a);
+    }
+
+    .header-pill-btn.muted-off {
+      color: var(--muted);
     }
 
     header h1 {
@@ -139,10 +232,11 @@
       grid-template-columns: 1fr 1fr;
       gap: 0.35rem;
       width: min(460px, 100%);
-      background: var(--bg-soft);
+      background: var(--card);
       border: 1px solid var(--border);
       padding: 0.35rem;
       border-radius: 14px;
+      box-shadow: var(--card-shadow);
     }
 
     .mode-btn {
@@ -159,17 +253,17 @@
 
     .mode-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--hover-tint);
     }
 
     .mode-btn[data-mode="gym"].active {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #0b1120;
+      background: linear-gradient(135deg, var(--accent-a), #0369a1);
+      color: var(--on-accent);
     }
 
     .mode-btn[data-mode="home"].active {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #0b1120;
+      background: linear-gradient(135deg, var(--accent-green), #15803d);
+      color: var(--on-accent);
     }
 
     .mode-hint {
@@ -187,13 +281,13 @@
       position: sticky;
       top: 0.5rem;
       z-index: 30;
-      background: rgba(15, 23, 42, 0.92);
+      background: var(--tabs-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       padding: 0.4rem;
       border-radius: 14px;
       border: 1px solid var(--border);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--tabs-shadow);
     }
 
     .tab-btn {
@@ -213,12 +307,12 @@
 
     .tab-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--hover-tint);
     }
 
     .tab-btn[data-tab="A"].active {
       background: var(--accent-a);
-      color: #0b1120;
+      color: var(--on-accent);
     }
 
     .tab-btn[data-tab="B"].active {
@@ -233,7 +327,7 @@
 
     .tab-btn[data-tab="INFO"].active {
       background: var(--accent-green);
-      color: #0b1120;
+      color: var(--on-accent);
     }
 
     /* Sections */
@@ -252,11 +346,12 @@
     }
 
     .section-header {
-      background: var(--bg-soft);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1rem 1.15rem;
       margin-bottom: 1.15rem;
+      box-shadow: var(--card-shadow);
     }
 
     .section-top {
@@ -305,7 +400,7 @@
 
     .reset-btn:hover {
       border-color: #ef4444;
-      color: #fca5a5;
+      color: var(--danger-text);
     }
 
     .progress-row {
@@ -317,7 +412,7 @@
     .progress-track {
       flex: 1;
       height: 8px;
-      background: #0b1120;
+      background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -351,16 +446,17 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--card-shadow);
       transition: border-color 0.2s, opacity 0.2s, transform 0.15s;
     }
 
     .card.done {
-      border-color: rgba(34, 197, 94, 0.6);
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--card));
+      border-color: rgba(22, 163, 74, 0.55);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.07), var(--card));
     }
 
     .card.done .media-wrap img {
-      opacity: 0.65;
+      opacity: 0.7;
     }
 
     .media-wrap {
@@ -383,9 +479,9 @@
       position: absolute;
       right: 10px;
       bottom: 42px;
-      background: rgba(11, 17, 32, 0.78);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: rgba(11, 17, 32, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
       font-size: 0.7rem;
       font-weight: 700;
       padding: 0.2rem 0.5rem;
@@ -419,7 +515,7 @@
     .card-title {
       font-size: 1.05rem;
       font-weight: 800;
-      color: #fff;
+      color: var(--text);
       line-height: 1.25;
       margin-top: 0.15rem;
     }
@@ -441,8 +537,8 @@
     }
 
     .metric-btn {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(2, 132, 199, 0.11);
+      border: 1px solid rgba(2, 132, 199, 0.32);
       color: var(--accent-a);
       padding: 0.3rem 0.65rem;
       border-radius: 8px;
@@ -454,27 +550,126 @@
 
     .metric-btn:hover {
       background: var(--accent-a);
-      color: #0b1120;
+      color: var(--on-accent);
     }
 
     .metric-btn.plank-btn {
       background: rgba(249, 115, 22, 0.14);
-      border-color: rgba(249, 115, 22, 0.45);
-      color: #fdba74;
+      border-color: rgba(249, 115, 22, 0.42);
+      color: var(--plank-text);
     }
 
     .metric-btn.plank-btn:hover {
       background: var(--accent-b);
-      color: #fff;
+      color: #ffffff;
     }
 
     .cue {
       font-size: 0.85rem;
-      color: #cbd5e1;
-      background: rgba(11, 17, 32, 0.55);
+      color: var(--text-soft);
+      background: var(--cue-bg);
       border-left: 3px solid var(--accent-a);
       padding: 0.5rem 0.7rem;
       border-radius: 0 8px 8px 0;
+    }
+
+    /* Per-Exercise Timer */
+    .ex-timer {
+      background: var(--ex-timer-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ex-timer.running {
+      border-color: var(--accent-a);
+      background: var(--ex-timer-running-bg);
+    }
+
+    .ex-timer.finished {
+      border-color: var(--accent-green);
+      background: var(--ex-timer-done-bg);
+    }
+
+    .ex-timer-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .ex-timer-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ex-timer.finished .ex-timer-label {
+      color: var(--accent-green);
+    }
+
+    .ex-timer-clock {
+      font-size: 1.15rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .ex-timer.running .ex-timer-clock {
+      color: var(--accent-a);
+    }
+
+    .ex-timer.finished .ex-timer-clock {
+      color: var(--accent-green);
+    }
+
+    .ex-timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .ex-t-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 0.32rem 0.48rem;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ex-t-btn:hover {
+      border-color: var(--accent-a);
+      color: var(--accent-a);
+    }
+
+    .ex-t-btn.start {
+      background: var(--accent-a);
+      border-color: var(--accent-a);
+      color: var(--on-accent);
+      padding: 0.32rem 0.68rem;
+    }
+
+    .ex-timer.running .ex-t-btn.start {
+      background: var(--accent-b);
+      border-color: var(--accent-b);
+      color: #ffffff;
+    }
+
+    .ex-timer.finished .ex-t-btn.start {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: var(--on-accent);
     }
 
     /* Sets + Weight Row */
@@ -509,7 +704,7 @@
     .set-btn.checked {
       background: var(--accent-green);
       border-color: var(--accent-green);
-      color: #0b1120;
+      color: var(--on-accent);
     }
 
     .load-box {
@@ -540,7 +735,7 @@
     }
 
     .load-input::placeholder {
-      color: #475569;
+      color: var(--placeholder);
     }
 
     .check-btn {
@@ -562,14 +757,14 @@
 
     .card.done .check-btn {
       background: var(--accent-green);
-      color: #0b1120;
+      color: var(--on-accent);
       border-color: var(--accent-green);
     }
 
     /* Post-workout Cardio Card */
     .cardio-card {
       margin-top: 1.25rem;
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(15, 23, 42, 0.95));
+      background: var(--cardio-bg);
       border: 1px solid rgba(249, 115, 22, 0.4);
       border-radius: var(--radius);
       padding: 1.15rem;
@@ -578,17 +773,18 @@
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
+      box-shadow: var(--card-shadow);
     }
 
     .cardio-card.done {
       border-color: var(--accent-green);
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(15, 23, 42, 0.95));
+      background: var(--cardio-done-bg);
     }
 
     .cardio-info h3 {
       font-size: 1rem;
       font-weight: 800;
-      color: #fdba74;
+      color: var(--cardio-title);
     }
 
     .cardio-card.done .cardio-info h3 {
@@ -597,7 +793,7 @@
 
     .cardio-info p {
       font-size: 0.86rem;
-      color: #cbd5e1;
+      color: var(--text-soft);
       margin-top: 0.25rem;
     }
 
@@ -620,6 +816,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.15rem;
+      box-shadow: var(--card-shadow);
     }
 
     .rule-card h3 {
@@ -631,15 +828,16 @@
 
     .rule-card p {
       font-size: 0.88rem;
-      color: #cbd5e1;
+      color: var(--text-soft);
     }
 
     .calc-card {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), var(--card));
+      background: var(--calc-bg);
       border: 1px solid rgba(34, 197, 94, 0.35);
       border-radius: var(--radius);
       padding: 1.25rem;
       margin-bottom: 1.25rem;
+      box-shadow: var(--card-shadow);
     }
 
     .calc-card h3 {
@@ -713,7 +911,7 @@
 
     .calc-pill strong {
       font-size: 1.05rem;
-      color: #fff;
+      color: var(--text);
     }
 
     .infographic-card {
@@ -722,6 +920,7 @@
       border-radius: var(--radius);
       padding: 1.25rem;
       text-align: center;
+      box-shadow: var(--card-shadow);
     }
 
     .infographic-head {
@@ -744,7 +943,7 @@
       align-items: center;
       gap: 0.4rem;
       background: var(--accent-a);
-      color: #0b1120;
+      color: var(--on-accent);
       text-decoration: none;
       padding: 0.5rem 0.9rem;
       border-radius: 10px;
@@ -768,7 +967,7 @@
       bottom: max(0.85rem, env(safe-area-inset-bottom));
       transform: translateX(-50%);
       width: min(560px, calc(100% - 1.5rem));
-      background: rgba(15, 23, 42, 0.96);
+      background: var(--dock-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--accent-a);
@@ -779,7 +978,7 @@
       justify-content: space-between;
       gap: 0.75rem;
       z-index: 50;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--dock-shadow);
     }
 
     .timer-dock.visible {
@@ -829,7 +1028,7 @@
     }
 
     .t-btn {
-      background: var(--card);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 0.4rem 0.6rem;
@@ -841,7 +1040,7 @@
 
     .t-btn.primary {
       background: var(--accent-a);
-      color: #0b1120;
+      color: var(--on-accent);
       border-color: var(--accent-a);
     }
 
@@ -849,7 +1048,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.88);
+      background: var(--modal-backdrop);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -863,7 +1062,7 @@
     }
 
     .modal-box {
-      background: var(--bg-soft);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       max-width: 720px;
@@ -872,13 +1071,14 @@
       overflow-y: auto;
       padding: 1rem;
       position: relative;
+      box-shadow: var(--dock-shadow);
     }
 
     .modal-close {
       position: sticky;
       top: 0;
       float: right;
-      background: var(--card);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       color: var(--text);
       width: 34px;
@@ -908,7 +1108,7 @@
 
     .modal-cue {
       font-size: 0.9rem;
-      color: #cbd5e1;
+      color: var(--text-soft);
     }
 
     footer {
@@ -931,9 +1131,13 @@
 <body>
 
   <header>
-    <div class="brand-pill">Full Body 3x na Semana</div>
+    <div class="header-top">
+      <div class="brand-pill">Full Body 3x na Semana</div>
+      <button class="header-pill-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema claro ou escuro">🌙 Modo Escuro</button>
+      <button class="header-pill-btn" id="sound-header-toggle" onclick="toggleSound()" aria-label="Ativar ou desativar alertas sonoros">🔊 Som: ON</button>
+    </div>
     <h1>TREINO SECA BARRIGA &amp; GANHA MASSA</h1>
-    <p>42 exercícios animados em GIF (Academia + Calistenia em Casa) &bull; Séries, cargas e timer</p>
+    <p>42 exercícios animados em GIF (Academia + Calistenia em Casa) &bull; Tempo, séries e cargas</p>
     <div class="weekly-summary" id="weekly-summary"></div>
   </header>
 
@@ -1137,7 +1341,6 @@
             reps: "40s a 60s",
             restSec: 45,
             restLabel: "45s",
-            actionTimer: { sec: 50, label: "Prancha 50s" },
             gif: "assets/gifs/a7-prancha-abdominal.gif",
             cue: "Corpo alinhado da cabeça aos calcanhares. Contraia fortemente glúteos e abdômen durante toda a sustentação."
           }
@@ -1336,7 +1539,6 @@
             reps: "45s a 60s",
             restSec: 45,
             restLabel: "45s",
-            actionTimer: { sec: 50, label: "Parede 50s" },
             gif: "assets/gifs/cal-a5-cadeira-chinesa.gif",
             cue: "Costas totalmente apoiadas na parede e joelhos a 90°. Não apoie as mãos nas coxas durante a sustentação."
           },
@@ -1357,7 +1559,6 @@
             reps: "16 a 20 toques",
             restSec: 45,
             restLabel: "45s",
-            actionTimer: { sec: 45, label: "Prancha 45s" },
             gif: "assets/gifs/cal-a7-prancha-toque-ombro.gif",
             cue: "Pés mais afastados para estabilizar. Toque o ombro oposto alternadamente sem deixar o quadril girar."
           }
@@ -1492,7 +1693,6 @@
             reps: "10 + 30s",
             restSec: 60,
             restLabel: "60s",
-            actionTimer: { sec: 30, label: "Escalador 30s" },
             gif: "assets/gifs/cal-c6-biset-diamante-escalador.gif",
             cue: "Faça 10 flexões com as mãos próximas (formato diamante) e sem descansar emende 30s de Escalador acelerado."
           },
@@ -1510,12 +1710,20 @@
       }
     };
 
+    const CUSTOM_EXEC_SEC = {
+      a7: 50, ha5: 50, ha7: 45,
+      c1: 60, c2: 60, c6: 60,
+      hb3: 60, hc1: 60, hc2: 60, hc5: 60, hc6: 60
+    };
+
     const STORAGE_KEY = "secabarriga_v1";
     const defaultState = {
+      theme: "light",
       mode: "gym",
       activeTab: "A",
       sets: {},
       weights: {},
+      execTimes: {},
       cardio: {},
       bodyWeight: 75,
       sound: true
@@ -1529,7 +1737,9 @@
         return {
           ...structuredClone(defaultState),
           ...parsed,
-          mode: parsed.mode === "home" ? "home" : "gym"
+          theme: parsed.theme === "dark" ? "dark" : "light",
+          mode: parsed.mode === "home" ? "home" : "gym",
+          execTimes: parsed.execTimes && typeof parsed.execTimes === "object" ? parsed.execTimes : {}
         };
       } catch {
         return structuredClone(defaultState);
@@ -1546,8 +1756,49 @@
       }
     }
 
+    function applyTheme() {
+      const isDark = state.theme === "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("meta-theme-color").setAttribute("content", isDark ? "#0b1120" : "#f1f5f9");
+      document.getElementById("theme-toggle").textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    }
+
+    function syncSoundUI() {
+      const headerBtn = document.getElementById("sound-header-toggle");
+      if (headerBtn) {
+        headerBtn.textContent = state.sound ? "🔊 Som: ON" : "🔇 Som: OFF";
+        headerBtn.classList.toggle("muted-off", !state.sound);
+      }
+      const dockBtn = document.getElementById("sound-toggle");
+      if (dockBtn) {
+        dockBtn.textContent = `Som: ${state.sound ? "ON" : "OFF"}`;
+      }
+    }
+
     function getActiveWorkouts() {
       return WORKOUTS_BY_MODE[state.mode];
+    }
+
+    function findExById(exId) {
+      for (const m of ["gym", "home"]) {
+        for (const l of ["A", "B", "C"]) {
+          const found = WORKOUTS_BY_MODE[m][l].find((x) => x.id === exId);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function getExecDuration(ex) {
+      const custom = state.execTimes[ex.id];
+      if (typeof custom === "number" && custom >= 5 && custom <= 600) return custom;
+      return ex.execSec ?? CUSTOM_EXEC_SEC[ex.id] ?? 45;
     }
 
     function getCardioKey(letter) {
@@ -1621,6 +1872,14 @@
             const kgVal = state.weights[ex.id] ?? "";
             const safeTitle = ex.name.replace(/'/g, "\\'");
             const safeCue = ex.cue.replace(/'/g, "\\'");
+            const exState = getExTimerState(ex);
+            const exTimerCls = exState.running ? "running" : exState.finished ? "finished" : "";
+            const exStatusLabel = exState.finished
+              ? "Tempo finalizado!"
+              : exState.running
+                ? "Em execução"
+                : "Tempo do exercício";
+            const exBtnLabel = exState.running ? "Pausar" : exState.finished ? "Repetir" : "Iniciar";
             return `
               <article class="card ${done ? "done" : ""}" id="card-${ex.id}">
                 <div class="media-wrap" onclick="openModal('${ex.gif}', '${safeTitle}', '${safeCue}')">
@@ -1640,13 +1899,20 @@
                     <button class="metric-btn" onclick="startTimer(${ex.restSec}, 'Descanso • ${safeTitle}')">
                       ⏱ Descanso ${ex.restLabel}
                     </button>
-                    ${ex.actionTimer ? `
-                      <button class="metric-btn plank-btn" onclick="startTimer(${ex.actionTimer.sec}, '${ex.actionTimer.label} • ${safeTitle}')">
-                        ⏱ ${ex.actionTimer.label}
-                      </button>
-                    ` : ""}
                   </div>
                   <p class="cue">${ex.cue}</p>
+                  <div class="ex-timer ${exTimerCls}" id="ex-timer-${ex.id}">
+                    <div class="ex-timer-info">
+                      <span class="ex-timer-label" id="ex-label-${ex.id}">⏱ ${exStatusLabel}</span>
+                      <span class="ex-timer-clock" id="ex-clock-${ex.id}">${formatClock(exState.remaining)}</span>
+                    </div>
+                    <div class="ex-timer-controls">
+                      <button class="ex-t-btn" onclick="adjustExTime('${ex.id}', -5)" title="Diminuir 5s">-5s</button>
+                      <button class="ex-t-btn" onclick="adjustExTime('${ex.id}', 5)" title="Aumentar 5s">+5s</button>
+                      <button class="ex-t-btn start" id="ex-toggle-${ex.id}" onclick="toggleExTimer('${ex.id}')">${exBtnLabel}</button>
+                      <button class="ex-t-btn" onclick="resetExTimer('${ex.id}')" title="Reiniciar tempo">↺</button>
+                    </div>
+                  </div>
                   <div class="tracker-row">
                     <div class="sets-group" aria-label="Séries concluídas">
                       ${setArr.map((checked, sIdx) => `
@@ -1758,6 +2024,12 @@
     function resetWorkout(letter) {
       getActiveWorkouts()[letter].forEach((ex) => {
         delete state.sets[ex.id];
+        if (activeExTimerId === ex.id) {
+          clearInterval(exTimerInterval);
+          exTimerInterval = null;
+          activeExTimerId = null;
+        }
+        delete exTimers[ex.id];
       });
       delete state.cardio[getCardioKey(letter)];
       if (state.mode === "gym") delete state.cardio[letter];
@@ -1804,31 +2076,179 @@
       updateCalculator(weightInput.value);
     });
 
-    // Timer Engine
+    // Audio & Timer Engines
     let timerRemaining = 0;
     let timerPaused = false;
     let timerHandle = null;
     let audioCtx = null;
 
-    function playBeep() {
+    const exTimers = {};
+    let activeExTimerId = null;
+    let exTimerInterval = null;
+
+    function unlockAudio() {
       if (!state.sound) return;
       try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        [0, 0.22].forEach((offset) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = offset === 0 ? 880 : 1175;
-          gain.gain.setValueAtTime(0.18, audioCtx.currentTime + offset);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + offset + 0.18);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(audioCtx.currentTime + offset);
-          osc.stop(audioCtx.currentTime + offset + 0.2);
-        });
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = audioCtx || new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
       } catch {
         // Audio blocked
       }
+    }
+
+    function playTone(freq, startOffset, duration, type = "sine", peakGain = 0.22) {
+      if (!state.sound) return;
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const t0 = audioCtx.currentTime + startOffset;
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.linearRampToValueAtTime(peakGain, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.02);
+      } catch {
+        // Audio blocked
+      }
+    }
+
+    function playTickBeep() {
+      playTone(660, 0, 0.075, "sine", 0.14);
+    }
+
+    function playFinishAlert(kind = "rest") {
+      if (kind === "exercise") {
+        playTone(880, 0, 0.17, "triangle", 0.26);
+        playTone(1174.66, 0.18, 0.17, "triangle", 0.26);
+        playTone(1567.98, 0.36, 0.34, "triangle", 0.3);
+        if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 350]);
+      } else {
+        playTone(880, 0, 0.18, "sine", 0.2);
+        playTone(1174.66, 0.22, 0.2, "sine", 0.22);
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+    }
+
+    function getExTimerState(ex) {
+      if (!exTimers[ex.id]) {
+        exTimers[ex.id] = { remaining: getExecDuration(ex), running: false, finished: false };
+      }
+      return exTimers[ex.id];
+    }
+
+    function updateExTimerDOM(exId) {
+      const box = document.getElementById(`ex-timer-${exId}`);
+      const clock = document.getElementById(`ex-clock-${exId}`);
+      const label = document.getElementById(`ex-label-${exId}`);
+      const btn = document.getElementById(`ex-toggle-${exId}`);
+      const ex = findExById(exId);
+      if (!box || !clock || !label || !btn || !ex) return;
+      const st = getExTimerState(ex);
+      box.classList.toggle("running", st.running);
+      box.classList.toggle("finished", st.finished);
+      clock.textContent = formatClock(st.remaining);
+      label.textContent = st.finished
+        ? "⏱ Tempo finalizado!"
+        : st.running
+          ? "⏱ Em execução"
+          : "⏱ Tempo do exercício";
+      btn.textContent = st.running ? "Pausar" : st.finished ? "Repetir" : "Iniciar";
+    }
+
+    function pauseActiveExTimer() {
+      clearInterval(exTimerInterval);
+      exTimerInterval = null;
+      if (activeExTimerId && exTimers[activeExTimerId]) {
+        exTimers[activeExTimerId].running = false;
+        updateExTimerDOM(activeExTimerId);
+      }
+      activeExTimerId = null;
+    }
+
+    function adjustExTime(exId, delta) {
+      const ex = findExById(exId);
+      if (!ex) return;
+      const st = getExTimerState(ex);
+      if (st.running) {
+        st.remaining = Math.max(1, Math.min(600, st.remaining + delta));
+      } else {
+        const nextDur = Math.max(5, Math.min(600, getExecDuration(ex) + delta));
+        state.execTimes[exId] = nextDur;
+        saveState();
+        st.remaining = nextDur;
+        st.finished = false;
+      }
+      updateExTimerDOM(exId);
+    }
+
+    function resetExTimer(exId) {
+      const ex = findExById(exId);
+      if (!ex) return;
+      if (activeExTimerId === exId) pauseActiveExTimer();
+      const st = getExTimerState(ex);
+      st.running = false;
+      st.finished = false;
+      st.remaining = getExecDuration(ex);
+      updateExTimerDOM(exId);
+    }
+
+    function toggleExTimer(exId) {
+      const ex = findExById(exId);
+      if (!ex) return;
+      unlockAudio();
+      const st = getExTimerState(ex);
+
+      if (st.running) {
+        pauseActiveExTimer();
+        return;
+      }
+
+      if (activeExTimerId && activeExTimerId !== exId) {
+        pauseActiveExTimer();
+      }
+
+      if (st.remaining <= 0 || st.finished) {
+        st.remaining = getExecDuration(ex);
+        st.finished = false;
+      }
+
+      st.running = true;
+      activeExTimerId = exId;
+      updateExTimerDOM(exId);
+
+      exTimerInterval = setInterval(() => {
+        const cur = exTimers[exId];
+        if (!cur || !cur.running) {
+          clearInterval(exTimerInterval);
+          exTimerInterval = null;
+          return;
+        }
+        if (cur.remaining > 0) {
+          cur.remaining -= 1;
+          if (cur.remaining > 0 && cur.remaining <= 3) {
+            playTickBeep();
+          }
+          if (cur.remaining === 0) {
+            cur.running = false;
+            cur.finished = true;
+            clearInterval(exTimerInterval);
+            exTimerInterval = null;
+            activeExTimerId = null;
+            updateExTimerDOM(exId);
+            playFinishAlert("exercise");
+            return;
+          }
+          updateExTimerDOM(exId);
+        }
+      }, 1000);
     }
 
     function formatClock(sec) {
@@ -1842,11 +2262,12 @@
       const dock = document.getElementById("timer-dock");
       document.getElementById("timer-clock").textContent = formatClock(timerRemaining);
       document.getElementById("timer-toggle").textContent = timerPaused ? "Retomar" : "Pausar";
-      document.getElementById("sound-toggle").textContent = `Som: ${state.sound ? "ON" : "OFF"}`;
+      syncSoundUI();
       dock.classList.toggle("finished", timerRemaining === 0);
     }
 
     function startTimer(seconds, label = "Descanso") {
+      unlockAudio();
       clearInterval(timerHandle);
       timerRemaining = seconds;
       timerPaused = false;
@@ -1859,8 +2280,7 @@
           timerRemaining -= 1;
           renderTimer();
           if (timerRemaining === 0) {
-            playBeep();
-            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+            playFinishAlert("rest");
           }
         }
       }, 1000);
@@ -1872,14 +2292,16 @@
     }
 
     function toggleTimerPause() {
+      unlockAudio();
       timerPaused = !timerPaused;
       renderTimer();
     }
 
     function toggleSound() {
       state.sound = !state.sound;
+      if (state.sound) unlockAudio();
       saveState();
-      renderTimer();
+      syncSoundUI();
     }
 
     function closeTimer() {
@@ -1905,6 +2327,8 @@
     });
 
     // Init
+    applyTheme();
+    syncSoundUI();
     renderModeUI();
     renderWorkout("A");
     renderWorkout("B");
