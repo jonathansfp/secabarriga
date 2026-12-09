@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f1f5f9" id="meta-theme-color" />
-  <meta name="description" content="Treino Full Body 3x por semana para secar barriga e ganhar massa muscular, com 42 GIFs animados, contador de tempo por exercício, timer de descanso, controle de séries e carga." />
+  <meta name="description" content="Treino Full Body 3x por semana para secar barriga e ganhar massa muscular, com 42 exercícios em fotos reais passo a passo, contador de tempo sonoro, descanso, séries e carga." />
   <title>Treino Full Body 3x — Secar Barriga &amp; Ganhar Massa</title>
   <style>
     :root {
@@ -456,37 +456,119 @@
     }
 
     .card.done .media-wrap img {
-      opacity: 0.7;
+      opacity: 0.78;
     }
 
     .media-wrap {
       position: relative;
-      background: #0b1120;
-      aspect-ratio: 600 / 380;
+      background: #0f172a;
+      aspect-ratio: 3 / 2;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
       cursor: zoom-in;
     }
 
-    .media-wrap img {
+    .photo-frame {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 22%;
       display: block;
+      transition: opacity 0.35s ease;
     }
 
-    .zoom-hint {
+    .frame-1 {
+      opacity: 0;
+    }
+
+    .media-wrap.show-second .frame-1 {
+      opacity: 1;
+    }
+
+    .media-wrap.show-second .frame-0 {
+      opacity: 0;
+    }
+
+    .phase-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.24rem 0.55rem;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+
+    .media-wrap.show-second .phase-pill {
+      border-color: rgba(249, 115, 22, 0.65);
+      color: #fdba74;
+    }
+
+    .muscle-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(249, 115, 22, 0.88);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.24rem 0.55rem;
+      border-radius: 999px;
+      pointer-events: none;
+      max-width: 52%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+    }
+
+    .photo-controls {
       position: absolute;
       right: 10px;
-      bottom: 42px;
-      background: rgba(11, 17, 32, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.28rem;
+      z-index: 3;
+    }
+
+    .photo-step-btn,
+    .photo-zoom-btn {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #f8fafc;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      pointer-events: none;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.24rem 0.52rem;
+      border-radius: 7px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.15s;
+    }
+
+    .photo-step-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .photo-step-btn.step-2.active {
+      background: #ea580c;
+      border-color: #fdba74;
+      color: #ffffff;
+    }
+
+    .photo-zoom-btn:hover {
+      background: #0284c7;
+      border-color: #38bdf8;
     }
 
     .card-body {
@@ -1065,7 +1147,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      max-width: 720px;
+      max-width: 860px;
       width: 100%;
       max-height: 92vh;
       overflow-y: auto;
@@ -1090,6 +1172,36 @@
       z-index: 2;
     }
 
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.25rem 0 0.9rem;
+    }
+
+    .modal-step {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .modal-step-tag {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-step img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
     .modal-img {
       width: 100%;
       max-height: 68vh;
@@ -1097,7 +1209,7 @@
       border-radius: 12px;
       display: block;
       margin: 0.25rem auto 0.75rem;
-      background: #0b1120;
+      background: var(--bg-soft);
     }
 
     .modal-title {
@@ -1116,6 +1228,10 @@
       padding: 2rem 1rem 0;
       color: var(--muted);
       font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .modal-gallery { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -1137,7 +1253,7 @@
       <button class="header-pill-btn" id="sound-header-toggle" onclick="toggleSound()" aria-label="Ativar ou desativar alertas sonoros">🔊 Som: ON</button>
     </div>
     <h1>TREINO SECA BARRIGA &amp; GANHA MASSA</h1>
-    <p>42 exercícios animados em GIF (Academia + Calistenia em Casa) &bull; Tempo, séries e cargas</p>
+    <p>42 exercícios com fotos reais passo a passo (Academia + Calistenia em Casa) &bull; Tempo, séries e cargas</p>
     <div class="weekly-summary" id="weekly-summary"></div>
   </header>
 
@@ -1249,7 +1365,17 @@
   <div class="modal" id="modal" onclick="if (event.target === this) closeModal()">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
-      <img class="modal-img" id="modal-img" src="" alt="" />
+      <div class="modal-gallery" id="modal-gallery" style="display:none;">
+        <div class="modal-step">
+          <div class="modal-step-tag" id="modal-step-0-label">1 • Início</div>
+          <img id="modal-step-0-img" src="" alt="" />
+        </div>
+        <div class="modal-step">
+          <div class="modal-step-tag" id="modal-step-1-label">2 • Execução</div>
+          <img id="modal-step-1-img" src="" alt="" />
+        </div>
+      </div>
+      <img class="modal-img" id="modal-img" src="" alt="" style="display:none;" />
       <h3 class="modal-title" id="modal-title"></h3>
       <p class="modal-cue" id="modal-cue"></p>
     </div>
@@ -1277,71 +1403,78 @@
           {
             id: "a1",
             name: "Agachamento Livre ou no Smith",
+            muscles: "Quadríceps • Glúteos",
             sets: 4,
             reps: "8 a 10",
             restSec: 90,
             restLabel: "90s",
-            gif: "assets/gifs/a1-agachamento.gif",
+            photos: ["assets/exercises/a1-0.jpg", "assets/exercises/a1-1.jpg"],
             cue: "Coluna neutra, abdômen firme e joelhos alinhados com a ponta dos pés. Desça até os quadris passarem da linha dos joelhos."
           },
           {
             id: "a2",
             name: "Supino Reto com Barra ou Halteres",
+            muscles: "Peitoral • Tríceps",
             sets: 4,
             reps: "8 a 10",
             restSec: 90,
             restLabel: "90s",
-            gif: "assets/gifs/a2-supino-reto.gif",
+            photos: ["assets/exercises/a2-0.jpg", "assets/exercises/a2-1.jpg"],
             cue: "Escápulas fechadas e apoiadas no banco, pés firmes no chão. Desça controlado até tocar levemente a linha do peito."
           },
           {
             id: "a3",
             name: "Remada Curvada ou Remada Baixa",
+            muscles: "Dorsais • Costas",
             sets: 3,
             reps: "10 a 12",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/a3-remada-curvada.gif",
+            photos: ["assets/exercises/a3-0.jpg", "assets/exercises/a3-1.jpg"],
             cue: "Mantenha a lombar reta e o abdômen travado; puxe o peso em direção ao umbigo fechando as escápulas."
           },
           {
             id: "a4",
             name: "Desenvolvimento com Halteres",
+            muscles: "Deltoides • Tríceps",
             sets: 3,
             reps: "10 a 12",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/a4-desenvolvimento.gif",
+            photos: ["assets/exercises/a4-0.jpg", "assets/exercises/a4-1.jpg"],
             cue: "Empurre os halteres acima da cabeça sem arquear a lombar. Controle a descida até a altura das orelhas."
           },
           {
             id: "a5",
             name: "Cadeira Extensora",
+            muscles: "Quadríceps",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/a5-cadeira-extensora.gif",
+            photos: ["assets/exercises/a5-0.jpg", "assets/exercises/a5-1.jpg"],
             cue: "Estenda totalmente os joelhos, segure 1 segundo no pico da contração e desça controlando."
           },
           {
             id: "a6",
             name: "Tríceps Corda na Polia",
+            muscles: "Tríceps",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/a6-triceps-corda.gif",
+            photos: ["assets/exercises/a6-0.jpg", "assets/exercises/a6-1.jpg"],
             cue: "Cotovelos fixos ao lado do tronco; estenda totalmente os braços abrindo a corda no final do movimento."
           },
           {
             id: "a7",
             name: "Prancha Abdominal",
+            muscles: "Core • Abdômen",
             sets: 3,
             reps: "40s a 60s",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/a7-prancha-abdominal.gif",
+            photos: ["assets/exercises/a7-0.jpg", "assets/exercises/a7-1.jpg"],
             cue: "Corpo alinhado da cabeça aos calcanhares. Contraia fortemente glúteos e abdômen durante toda a sustentação."
           }
         ],
@@ -1349,71 +1482,78 @@
           {
             id: "b1",
             name: "Levantamento Terra Romeno (Stiff)",
+            muscles: "Posterior • Glúteos",
             sets: 4,
             reps: "8 a 10",
             restSec: 90,
             restLabel: "90s",
-            gif: "assets/gifs/b1-stiff.gif",
+            photos: ["assets/exercises/b1-0.jpg", "assets/exercises/b1-1.jpg"],
             cue: "Joelhos semi-flexionados e barra próxima às pernas. Empurre o quadril para trás mantendo a coluna reta."
           },
           {
             id: "b2",
             name: "Puxada Frontal na Polia (Pegada Aberta)",
+            muscles: "Latíssimo • Bíceps",
             sets: 4,
             reps: "8 a 10",
             restSec: 90,
             restLabel: "90s",
-            gif: "assets/gifs/b2-puxada-frontal.gif",
+            photos: ["assets/exercises/b2-0.jpg", "assets/exercises/b2-1.jpg"],
             cue: "Peito estufado e ombros longe das orelhas. Puxe os cotovelos para baixo levando a barra até o peito superior."
           },
           {
             id: "b3",
             name: "Leg Press 45°",
+            muscles: "Quadríceps • Glúteos",
             sets: 3,
             reps: "10 a 12",
             restSec: 75,
             restLabel: "75s",
-            gif: "assets/gifs/b3-leg-press.gif",
+            photos: ["assets/exercises/b3-0.jpg", "assets/exercises/b3-1.jpg"],
             cue: "Não tire o quadril do encosto na descida e não trave completamente os joelhos na subida."
           },
           {
             id: "b4",
             name: "Supino Inclinado com Halteres",
+            muscles: "Peitoral Superior",
             sets: 3,
             reps: "10 a 12",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/b4-supino-inclinado.gif",
+            photos: ["assets/exercises/b4-0.jpg", "assets/exercises/b4-1.jpg"],
             cue: "Banco entre 30° e 45°. Desça os halteres lateralmente até a linha superior do peitoral e empurre na vertical."
           },
           {
             id: "b5",
             name: "Mesa Flexora",
+            muscles: "Posterior de Coxa",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/b5-mesa-flexora.gif",
+            photos: ["assets/exercises/b5-0.jpg", "assets/exercises/b5-1.jpg"],
             cue: "Mantenha o quadril pressionado contra o banco sem levantar o bumbum ao flexionar os joelhos."
           },
           {
             id: "b6",
             name: "Rosca Direta com Barra ou Halteres",
+            muscles: "Bíceps",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/b6-rosca-direta.gif",
+            photos: ["assets/exercises/b6-0.jpg", "assets/exercises/b6-1.jpg"],
             cue: "Cotovelos fixos ao lado do corpo; evite balançar o tronco para subir e controle a descida."
           },
           {
             id: "b7",
             name: "Abdominal Infra (Elevação de Pernas)",
+            muscles: "Abdômen Inferior",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/b7-abdominal-infra.gif",
+            photos: ["assets/exercises/b7-0.jpg", "assets/exercises/b7-1.jpg"],
             cue: "Pressione a lombar contra o colchonete. Suba as pernas até ~85° e desça devagar sem encostar os pés no chão."
           }
         ],
@@ -1421,71 +1561,79 @@
           {
             id: "c1",
             name: "Agachamento Búlgaro ou Afundo",
+            muscles: "Quadríceps • Glúteos",
             sets: 3,
             reps: "10 cada perna",
             restSec: 75,
             restLabel: "75s",
-            gif: "assets/gifs/c1-agachamento-bulgaro.gif",
+            photos: ["assets/exercises/c1-0.jpg", "assets/exercises/c1-1.jpg"],
             cue: "Tronco levemente inclinado à frente, desça na vertical levando o joelho de trás em direção ao chão e empurre pelo calcanhar."
           },
           {
             id: "c2",
             name: "Remada Unilateral com Halter (Serrote)",
+            muscles: "Dorsais • Core",
             sets: 3,
             reps: "10 a 12",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/c2-remada-serrote.gif",
+            photos: ["assets/exercises/c2-0.jpg", "assets/exercises/c2-1.jpg"],
             cue: "Apoie mão e joelho no banco, coluna neutra. Puxe o halter em direção ao quadril e alongue bem a escápula ao descer."
           },
           {
             id: "c3",
             name: "Crucifixo na Máquina (Peck Deck) ou Polia",
+            muscles: "Peitoral",
             sets: 3,
             reps: "12 a 15",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/c3-crucifixo-peck-deck.gif",
+            photos: ["assets/exercises/c3-0.jpg", "assets/exercises/c3-1.jpg"],
             cue: "Cotovelos levemente flexionados na linha dos ombros; feche os braços esmagando o peitoral e abra de forma controlada."
           },
           {
             id: "c4",
             name: "Elevação Lateral com Halteres",
+            muscles: "Deltoide Lateral",
             sets: 4,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/c4-elevacao-lateral.gif",
+            photos: ["assets/exercises/c4-0.jpg", "assets/exercises/c4-1.jpg"],
             cue: "Eleve os braços lateralmente até a linha dos ombros sem dar impulso com o tronco ou encolher o trapézio."
           },
           {
             id: "c5",
             name: "Cadeira Abdutora",
+            muscles: "Glúteo Médio",
             sets: 3,
             reps: "15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/c5-cadeira-abdutora.gif",
+            photos: ["assets/exercises/c5-0.jpg", "assets/exercises/c5-1.jpg"],
             cue: "Abra as pernas com firmeza focando no glúteo lateral e segure o retorno lentamente sem bater os pesos."
           },
           {
             id: "c6",
             name: "Bíceps Martelo + Tríceps Testa (Bi-set)",
+            muscles: "Bíceps + Tríceps",
+            phaseLabels: ["1 • Rosca Martelo", "2 • Tríceps Testa"],
             sets: 3,
             reps: "12 + 12",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/c6-biset-martelo-testa.gif",
+            photos: ["assets/exercises/c6-0.jpg", "assets/exercises/c6-1.jpg"],
             cue: "Execute 12 reps de Rosca Martelo e passe imediatamente para 12 reps de Tríceps Testa sem descanso entre eles."
           },
           {
             id: "c7",
             name: "Abdominal Supra no Solo ou Polia",
+            muscles: "Abdômen Superior",
             sets: 3,
             reps: "15 a 20",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/c7-abdominal-supra.gif",
+            photos: ["assets/exercises/c7-0.jpg", "assets/exercises/c7-1.jpg"],
             cue: "Solte todo o ar ao subir enrolando a coluna e contraindo o abdômen; não puxe o pescoço com as mãos."
           }
         ]
@@ -1495,215 +1643,237 @@
           {
             id: "ha1",
             name: "Agachamento Livre (Peso Corporal ou Mochila)",
+            muscles: "Quadríceps • Glúteos",
             sets: 4,
             reps: "15 a 20",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-a1-agachamento-livre.gif",
+            photos: ["assets/exercises/ha1-0.jpg", "assets/exercises/ha1-1.jpg"],
             cue: "Desça em 3 segundos até quebrar o paralelo, segure 1 segundo embaixo e suba forte empurrando pelos calcanhares."
           },
           {
             id: "ha2",
             name: "Flexão de Braço (Tradicional ou Joelhos)",
+            muscles: "Peitoral • Tríceps",
             sets: 4,
             reps: "10 a 15",
             restSec: 75,
             restLabel: "75s",
-            gif: "assets/gifs/cal-a2-flexao-tradicional.gif",
+            photos: ["assets/exercises/ha2-0.jpg", "assets/exercises/ha2-1.jpg"],
             cue: "Mãos na largura dos ombros, cotovelos apontados para trás (~45°). Desça o peito próximo ao chão mantendo o corpo reto (ou apoie os joelhos)."
           },
           {
             id: "ha3",
             name: "Superman com Puxada Dorsal no Solo",
+            muscles: "Dorsais • Lombar",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-a3-superman-puxada.gif",
-            cue: "Deitado de bruços (barriga no chão), estenda os braços à frente (Y) e puxe os cotovelos para trás até as costelas (W), apertando as costas por 2s."
+            photos: ["assets/exercises/ha3-0.jpg", "assets/exercises/ha3-1.jpg"],
+            cue: "Deitado de bruços (barriga no chão), eleve peito e braços à frente e puxe os cotovelos para trás apertando as costas por 2s."
           },
           {
             id: "ha4",
-            name: "Flexão Pike (Ombros)",
+            name: "Flexão Pike / Vertical (Ombros)",
+            muscles: "Deltoides • Tríceps",
             sets: 3,
             reps: "8 a 12",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-a4-flexao-pike.gif",
-            cue: "Suba o quadril formando um 'V' invertido. Dobrando os cotovelos para trás, desça a testa à frente das mãos e empurre forte focando nos ombros."
+            photos: ["assets/exercises/ha4-0.jpg", "assets/exercises/ha4-1.jpg"],
+            cue: "Forme um 'V' invertido (ou apoie os pés na parede para mais intensidade). Desça a cabeça à frente das mãos e empurre focando nos ombros."
           },
           {
             id: "ha5",
-            name: "Cadeira Chinesa (Wall Sit na Parede)",
+            name: "Agachamento na Cadeira / Isometria (Wall Sit)",
+            muscles: "Quadríceps",
             sets: 3,
             reps: "45s a 60s",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-a5-cadeira-chinesa.gif",
-            cue: "Costas totalmente apoiadas na parede e joelhos a 90°. Não apoie as mãos nas coxas durante a sustentação."
+            photos: ["assets/exercises/ha5-0.jpg", "assets/exercises/ha5-1.jpg"],
+            cue: "Desça até as coxas ficarem paralelas ao chão (ou encoste as costas na parede a 90° em isometria) mantendo o peso nos calcanhares."
           },
           {
             id: "ha6",
             name: "Mergulho na Cadeira ou Sofá",
+            muscles: "Tríceps • Ombros",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-a6-mergulho-cadeira.gif",
+            photos: ["assets/exercises/ha6-0.jpg", "assets/exercises/ha6-1.jpg"],
             cue: "Apoie as mãos na borda de uma cadeira firme encostada na parede. Desça próximo ao assento dobrando os cotovelos a 90°."
           },
           {
             id: "ha7",
-            name: "Prancha Alta com Toque no Ombro",
+            name: "Prancha Dinâmica / Toque no Ombro",
+            muscles: "Core • Abdômen",
             sets: 3,
             reps: "16 a 20 toques",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-a7-prancha-toque-ombro.gif",
-            cue: "Pés mais afastados para estabilizar. Toque o ombro oposto alternadamente sem deixar o quadril girar."
+            photos: ["assets/exercises/ha7-0.jpg", "assets/exercises/ha7-1.jpg"],
+            cue: "Pés mais afastados para estabilizar em prancha alta. Toque o ombro oposto ou gire em prancha lateral sem deixar o quadril cair."
           }
         ],
         B: [
           {
             id: "hb1",
-            name: "Elevação Pélvica / Ponte (ou Unilateral)",
+            name: "Elevação Pélvica / Ponte",
+            muscles: "Posterior • Glúteos",
             sets: 4,
             reps: "15 a 20",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-b1-elevacao-pelvica.gif",
-            cue: "Suba o quadril contraindo glúteos e posterior por 2 segundos no topo. Para dificultar, faça com uma perna só."
+            photos: ["assets/exercises/hb1-0.jpg", "assets/exercises/hb1-1.jpg"],
+            cue: "Suba o quadril contraindo glúteos e posterior por 2 segundos no topo, sem hiperextender a lombar."
           },
           {
             id: "hb2",
             name: "Remada Invertida na Mesa (ou Toalha na Porta)",
+            muscles: "Latíssimo • Bíceps",
             sets: 4,
             reps: "8 a 12",
             restSec: 75,
             restLabel: "75s",
-            gif: "assets/gifs/cal-b2-remada-invertida.gif",
-            cue: "Deitado sob uma mesa firme, segure a borda e puxe o peito até encostar mantendo o corpo reto como uma prancha."
+            photos: ["assets/exercises/hb2-0.jpg", "assets/exercises/hb2-1.jpg"],
+            cue: "Deitado sob uma mesa firme ou barra baixa, segure a borda e puxe o peito até encostar mantendo o corpo reto."
           },
           {
             id: "hb3",
             name: "Afundo no Lugar (Passada Alternada)",
+            muscles: "Quadríceps • Glúteos",
             sets: 3,
             reps: "12 cada perna",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-b3-afundo-alternado.gif",
+            photos: ["assets/exercises/hb3-0.jpg", "assets/exercises/hb3-1.jpg"],
             cue: "Desça o joelho de trás em direção ao chão mantendo o tronco ereto e suba empurrando pelo calcanhar da frente."
           },
           {
             id: "hb4",
             name: "Flexão Declinada (Pés na Cadeira/Sofá)",
+            muscles: "Peitoral Superior",
             sets: 3,
             reps: "10 a 12",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-b4-flexao-declinada.gif",
+            photos: ["assets/exercises/hb4-0.jpg", "assets/exercises/hb4-1.jpg"],
             cue: "Apoie os pés no sofá ou cadeira firme e desça a parte superior do peito até perto do chão."
           },
           {
             id: "hb5",
-            name: "Posterior Deslizante com Meia ou Pano",
+            name: "Ponte Unilateral / Posterior de Coxa no Solo",
+            muscles: "Posterior de Coxa",
             sets: 3,
             reps: "10 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-b5-posterior-deslizante.gif",
-            cue: "Costas no colchonete, calcanhares em cima de um pano ou de meias no piso liso e quadril alto. Estenda as pernas deslizando e puxe de volta."
+            photos: ["assets/exercises/hb5-0.jpg", "assets/exercises/hb5-1.jpg"],
+            cue: "Deitado com uma perna estendida ao alto (ou deslizando ambos os calcanhares com pano no piso liso), eleve o quadril contraindo o posterior."
           },
           {
             id: "hb6",
             name: "Rosca Bíceps com Mochila Carregada",
+            muscles: "Bíceps",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-b6-rosca-mochila.gif",
-            cue: "Coloque livros ou garrafas na mochila, segure firme pela alça superior com cotovelos colados ao corpo e controle a descida."
+            photos: ["assets/exercises/hb6-0.jpg", "assets/exercises/hb6-1.jpg"],
+            cue: "Coloque livros ou garrafas na mochila (ou use halteres), segure firme com cotovelos colados ao corpo e controle a descida."
           },
           {
             id: "hb7",
             name: "Abdominal Infra no Solo",
+            muscles: "Abdômen Inferior",
             sets: 3,
             reps: "12 a 15",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-b7-abdominal-infra-solo.gif",
-            cue: "Mãos ao lado do quadril e lombar pressionada no chão. Desça as pernas devagar sem tocar os pés no solo."
+            photos: ["assets/exercises/hb7-0.jpg", "assets/exercises/hb7-1.jpg"],
+            cue: "Mãos ao lado do quadril e lombar pressionada no chão. Suba as pernas contraindo o abdômen inferior e desça devagar."
           }
         ],
         C: [
           {
             id: "hc1",
             name: "Agachamento Búlgaro na Cadeira ou Sofá",
+            muscles: "Quadríceps • Glúteos",
             sets: 3,
             reps: "10 a 12 / perna",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-c1-bulgaro-cadeira.gif",
+            photos: ["assets/exercises/hc1-0.jpg", "assets/exercises/hc1-1.jpg"],
             cue: "Peito do pé apoiado atrás no sofá/cadeira. Desça em 3 segundos focando a força no calcanhar da perna da frente."
           },
           {
             id: "hc2",
             name: "Remada Serrote Unilateral com Mochila",
+            muscles: "Dorsais • Core",
             sets: 3,
             reps: "12 a 15 / lado",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-c2-remada-mochila.gif",
+            photos: ["assets/exercises/hc2-0.jpg", "assets/exercises/hc2-1.jpg"],
             cue: "Apoie a outra mão na cadeira com coluna reta. Puxe a mochila em direção ao quadril segurando 1s no topo."
           },
           {
             id: "hc3",
             name: "Flexão Aberta com Pausa embaixo",
+            muscles: "Peitoral",
             sets: 3,
             reps: "10 a 15",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-c3-flexao-aberta.gif",
+            photos: ["assets/exercises/hc3-0.jpg", "assets/exercises/hc3-1.jpg"],
             cue: "Apoie as mãos 1,5x mais abertas que os ombros. Desça controlado até o peito quase tocar o chão, pause 1 segundo embaixo e empurre forte."
           },
           {
             id: "hc4",
             name: "Elevação Lateral com Garrafas d'Água",
+            muscles: "Deltoide Lateral",
             sets: 4,
             reps: "15 a 20",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-c4-elevacao-lateral-garrafas.gif",
+            photos: ["assets/exercises/hc4-0.jpg", "assets/exercises/hc4-1.jpg"],
             cue: "Use duas garrafas cheias (1,5L ou 2L). Suba até a linha dos ombros sem impulso e controle a descida em 3 segundos."
           },
           {
             id: "hc5",
             name: "Abdução Lateral de Pernas no Solo",
+            muscles: "Glúteo Médio",
             sets: 3,
             reps: "15 a 20 / lado",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-c5-abducao-lateral.gif",
+            photos: ["assets/exercises/hc5-0.jpg", "assets/exercises/hc5-1.jpg"],
             cue: "Deitado de lado com o corpo alinhado, eleve a perna de cima até 45° apontando a ponta do pé levemente para frente."
           },
           {
             id: "hc6",
             name: "Bi-set: Flexão Diamante + Escalador",
+            muscles: "Tríceps + Metabólico",
+            phaseLabels: ["1 • Flexão Diamante", "2 • Escalador"],
             sets: 3,
             reps: "10 + 30s",
             restSec: 60,
             restLabel: "60s",
-            gif: "assets/gifs/cal-c6-biset-diamante-escalador.gif",
+            photos: ["assets/exercises/hc6-0.jpg", "assets/exercises/hc6-1.jpg"],
             cue: "Faça 10 flexões com as mãos próximas (formato diamante) e sem descansar emende 30s de Escalador acelerado."
           },
           {
             id: "hc7",
             name: "Abdominal Bicicleta",
+            muscles: "Abdômen • Oblíquos",
             sets: 3,
             reps: "20 a 30",
             restSec: 45,
             restLabel: "45s",
-            gif: "assets/gifs/cal-c7-abdominal-bicicleta.gif",
+            photos: ["assets/exercises/hc7-0.jpg", "assets/exercises/hc7-1.jpg"],
             cue: "Gire o tronco levando o cotovelo em direção ao joelho oposto enquanto estende bem a outra perna sem tocar o chão."
           }
         ]
@@ -1871,7 +2041,6 @@
             const done = setArr.every(Boolean);
             const kgVal = state.weights[ex.id] ?? "";
             const safeTitle = ex.name.replace(/'/g, "\\'");
-            const safeCue = ex.cue.replace(/'/g, "\\'");
             const exState = getExTimerState(ex);
             const exTimerCls = exState.running ? "running" : exState.finished ? "finished" : "";
             const exStatusLabel = exState.finished
@@ -1880,11 +2049,21 @@
                 ? "Em execução"
                 : "Tempo do exercício";
             const exBtnLabel = exState.running ? "Pausar" : exState.finished ? "Repetir" : "Iniciar";
+            const labels = ex.phaseLabels || ["1 • Início", "2 • Execução"];
+            const pinned = pinnedFrame[ex.id];
+            const showSecond = pinned !== undefined ? pinned === 1 : autoPhase === 1;
             return `
               <article class="card ${done ? "done" : ""}" id="card-${ex.id}">
-                <div class="media-wrap" onclick="openModal('${ex.gif}', '${safeTitle}', '${safeCue}')">
-                  <img src="${ex.gif}" alt="Demonstração animada de ${ex.name}" loading="lazy" />
-                  <span class="zoom-hint">Ampliar GIF</span>
+                <div class="media-wrap ${showSecond ? "show-second" : ""}" id="media-${ex.id}" onclick="openExModal('${ex.id}')">
+                  <img class="photo-frame frame-0" src="${ex.photos[0]}" alt="${ex.name} — ${labels[0]}" loading="lazy" />
+                  <img class="photo-frame frame-1" src="${ex.photos[1]}" alt="${ex.name} — ${labels[1]}" loading="lazy" />
+                  <span class="phase-pill" id="phase-${ex.id}">${showSecond ? labels[1] : labels[0]}</span>
+                  <span class="muscle-pill">${ex.muscles}</span>
+                  <div class="photo-controls" onclick="event.stopPropagation()">
+                    <button class="photo-step-btn step-1 ${!showSecond ? "active" : ""}" id="pbtn0-${ex.id}" onclick="setCardFrame('${ex.id}', 0)" title="Ver postura 1">1</button>
+                    <button class="photo-step-btn step-2 ${showSecond ? "active" : ""}" id="pbtn1-${ex.id}" onclick="setCardFrame('${ex.id}', 1)" title="Ver postura 2">2</button>
+                    <button class="photo-zoom-btn" onclick="openExModal('${ex.id}')">Ampliar</button>
+                  </div>
                 </div>
                 <div class="card-body">
                   <div class="card-head">
@@ -2309,10 +2488,64 @@
       document.getElementById("timer-dock").classList.remove("visible", "finished");
     }
 
-    // Lightbox
+    // Photo Crossfade & Lightbox
+    let autoPhase = 0;
+    const pinnedFrame = {};
+
+    function applyCardFrameDOM(exId, showSecond) {
+      const ex = findExById(exId);
+      const wrap = document.getElementById(`media-${exId}`);
+      const pill = document.getElementById(`phase-${exId}`);
+      const b0 = document.getElementById(`pbtn0-${exId}`);
+      const b1 = document.getElementById(`pbtn1-${exId}`);
+      if (!ex || !wrap || !pill) return;
+      const labels = ex.phaseLabels || ["1 • Início", "2 • Execução"];
+      wrap.classList.toggle("show-second", showSecond);
+      pill.textContent = showSecond ? labels[1] : labels[0];
+      if (b0) b0.classList.toggle("active", !showSecond);
+      if (b1) b1.classList.toggle("active", showSecond);
+    }
+
+    function setCardFrame(exId, frameIdx) {
+      pinnedFrame[exId] = frameIdx;
+      applyCardFrameDOM(exId, frameIdx === 1);
+    }
+
+    setInterval(() => {
+      autoPhase = autoPhase === 0 ? 1 : 0;
+      const activeWorkouts = getActiveWorkouts();
+      for (const letter of ["A", "B", "C"]) {
+        for (const ex of activeWorkouts[letter]) {
+          if (pinnedFrame[ex.id] === undefined) {
+            applyCardFrameDOM(ex.id, autoPhase === 1);
+          }
+        }
+      }
+    }, 1500);
+
+    function openExModal(exId) {
+      const ex = findExById(exId);
+      if (!ex) return;
+      const labels = ex.phaseLabels || ["1 • Posição Inicial", "2 • Execução"];
+      document.getElementById("modal-img").style.display = "none";
+      document.getElementById("modal-gallery").style.display = "grid";
+      document.getElementById("modal-step-0-label").textContent = labels[0];
+      document.getElementById("modal-step-1-label").textContent = labels[1];
+      document.getElementById("modal-step-0-img").src = ex.photos[0];
+      document.getElementById("modal-step-0-img").alt = `${ex.name} — ${labels[0]}`;
+      document.getElementById("modal-step-1-img").src = ex.photos[1];
+      document.getElementById("modal-step-1-img").alt = `${ex.name} — ${labels[1]}`;
+      document.getElementById("modal-title").textContent = `${ex.name} (${ex.muscles})`;
+      document.getElementById("modal-cue").textContent = ex.cue;
+      document.getElementById("modal").classList.add("open");
+    }
+
     function openModal(src, title, cue) {
-      document.getElementById("modal-img").src = src;
-      document.getElementById("modal-img").alt = title;
+      document.getElementById("modal-gallery").style.display = "none";
+      const img = document.getElementById("modal-img");
+      img.style.display = "block";
+      img.src = src;
+      img.alt = title;
       document.getElementById("modal-title").textContent = title;
       document.getElementById("modal-cue").textContent = cue;
       document.getElementById("modal").classList.add("open");

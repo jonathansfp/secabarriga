@@ -1,6 +1,6 @@
 # Treino Full Body 3x — Secar Barriga & Ganhar Massa
 
-Guia interativo de musculação **Full Body 3x por semana** (Treino A, Treino B e Treino C) em **tema claro (padrão) com alternador para modo escuro**, dois modos integrados — **Academia** e **Calistenia (Em Casa)** — somando **42 GIFs animados** demonstrando cada exercício, **contador de tempo individual por exercício com alerta sonoro ao finalizar**, cronômetro de descanso, controle de séries e carga (`localStorage`), infográfico resumo e calculadora de proteína e hidratação.
+Guia interativo de musculação **Full Body 3x por semana** (Treino A, Treino B e Treino C) em **tema claro (padrão) com alternador para modo escuro**, dois modos integrados — **Academia** e **Calistenia (Em Casa)** — somando **42 exercícios com 84 fotos reais passo a passo** (postura inicial ↔ execução), **contador de tempo individual por exercício com alerta sonoro ao finalizar**, cronômetro de descanso, controle de séries e carga (`localStorage`), infográfico resumo e calculadora de proteína e hidratação.
 
 - **Acesse online (GitHub Pages):** https://jonathansfp.github.io/secabarriga/
 - **Repositório:** https://github.com/jonathansfp/secabarriga
@@ -38,10 +38,10 @@ Guia interativo de musculação **Full Body 3x por semana** (Treino A, Treino B 
 
 ## Modo 2: Calistenia em Casa (21 exercícios)
 
-Espelha exatamente os mesmos grupos musculares da Academia usando peso corporal e itens simples de casa (cadeira/sofá, parede, mesa firme, meias no piso liso, garrafas d'água e mochila carregada):
+Espelha os mesmos grupos musculares da Academia usando peso corporal e itens simples de casa:
 
-- **Casa A — Empurrar + Quadríceps:** Agachamento Livre (`4x 15-20`), Flexão de Braço (`4x 10-15`), Superman Puxada Dorsal (`3x 12-15`), Flexão Pike (`3x 8-12`), Cadeira Chinesa / Wall Sit (`3x 45-60s`), Mergulho na Cadeira (`3x 12-15`), Prancha Toque no Ombro (`3x 16-20`).
-- **Casa B — Puxar + Posterior de Coxa:** Elevação Pélvica / Ponte (`4x 15-20`), Remada Invertida na Mesa (`4x 8-12`), Afundo Alternado (`3x 12/perna`), Flexão Declinada (`3x 10-12`), Posterior Deslizante com Meia (`3x 10-15`), Rosca Bíceps com Mochila (`3x 12-15`), Abdominal Infra no Solo (`3x 12-15`).
+- **Casa A — Empurrar + Quadríceps:** Agachamento Livre (`4x 15-20`), Flexão de Braço (`4x 10-15`), Superman Puxada Dorsal (`3x 12-15`), Flexão Pike / Vertical (`3x 8-12`), Agachamento na Cadeira / Wall Sit (`3x 45-60s`), Mergulho na Cadeira (`3x 12-15`), Prancha Dinâmica / Toque no Ombro (`3x 16-20`).
+- **Casa B — Puxar + Posterior de Coxa:** Elevação Pélvica / Ponte (`4x 15-20`), Remada Invertida na Mesa (`4x 8-12`), Afundo Alternado (`3x 12/perna`), Flexão Declinada (`3x 10-12`), Ponte Unilateral / Posterior de Coxa (`3x 10-15`), Rosca Bíceps com Mochila (`3x 12-15`), Abdominal Infra no Solo (`3x 12-15`).
 - **Casa C — Híbrido / Metabólico + Ombros e Braços:** Búlgaro na Cadeira (`3x 10-12/perna`), Remada Serrote com Mochila (`3x 12-15/lado`), Flexão Aberta com Pausa (`3x 10-15`), Elevação Lateral com Garrafas (`4x 15-20`), Abdução Lateral no Solo (`3x 15-20/lado`), Bi-set Flexão Diamante + Escalador (`3x 10 + 30s`), Abdominal Bicicleta (`3x 20-30`).
 - **Cardio HIIT em Casa:** 15 a 20 minutos alternando 40s de Polichinelo, Corrida no Lugar ou Escalador + 20s de descanso (ou caminhada rápida na rua).
 
@@ -51,18 +51,8 @@ O projeto não depende de nenhum servidor, framework ou CDN externo:
 
 1. Baixe a pasta do projeto (ou clone o repositório).
 2. Abra o arquivo `index.html` diretamente no navegador do notebook ou celular.
-3. Todo o progresso das séries e cargas é salvo localmente no `localStorage`.
+3. Todas as 84 fotos (`assets/exercises/`) e o infográfico (`assets/treino-infografico.jpg`) ficam armazenados localmente, e o progresso de séries, cargas e tempos é salvo no `localStorage`.
 
-## Regerar os GIFs Animados
+## Créditos das Fotos
 
-Os 42 GIFs em `assets/gifs/` são gerados via Chrome headless + Canvas 2D + `ffmpeg` sem dependências npm externas:
-
-```bash
-node scripts/generate-gifs.mjs
-```
-
-Também é possível regerar exercícios específicos passando os IDs como argumentos:
-
-```bash
-node scripts/generate-gifs.mjs cal-a2-flexao-tradicional cal-c6-biset-diamante-escalador
-```
+As fotos reais passo a passo dos exercícios provêm do dataset em domínio público (`The Unlicense`) [yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db).
